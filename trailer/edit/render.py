@@ -15,6 +15,7 @@ CUTS = {
     "main": ("Sloth-Terminal", 72, "", "voice.srt"),
     "connection": ("Studio-Connection", 27, "link-", "link.srt"),
     "tour": ("Studio-Tour", 64, "tour-", "tour.srt"),
+    "run": ("Firefly", 72, "run-", "run.srt"),
 }
 
 
@@ -27,7 +28,9 @@ def render(name, proof, clear):
         camera = movie.frame
         shutil.copyfile(HERE / "chapters.txt", "chapters.txt")
     else:
-        if name == "connection":
+        if name == "run":
+            import runmovie as sequence
+        elif name == "connection":
             import linkmovie as sequence
         else:
             import tourmovie as sequence
@@ -112,7 +115,13 @@ def render(name, proof, clear):
                     "Build the CRT filter with bun run build:crt or render with --clear."
                 )
             gpu = subprocess.Popen(
-                [str(native), "1920", "1080", "30", "5.91" if name == "main" else "-1"],
+                [
+                    str(native),
+                    "1920",
+                    "1080",
+                    "30",
+                    {"main": "5.91", "run": "1.61"}.get(name, "-1"),
+                ],
                 stdin=subprocess.PIPE,
                 stdout=subprocess.PIPE,
                 env={"EGL_PLATFORM": "surfaceless", **os.environ},

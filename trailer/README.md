@@ -1,16 +1,40 @@
 # Sloth Terminal · Into the forest
 
-[Main film](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Sloth-Terminal.mp4) · [Clear screen](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Sloth-Terminal-Clear.mp4) · [Quick connection](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Studio-Connection.mp4) · [Studio tour](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Studio-Tour.mp4) · [Instrumental score](Into-the-Forest.mp3)
+[Firefly](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.2.0/Firefly.mp4) · [Main film](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Sloth-Terminal.mp4) · [Clear screen](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Sloth-Terminal-Clear.mp4) · [Quick connection](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Studio-Connection.mp4) · [Studio tour](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.1.0/Studio-Tour.mp4) · [Instrumental score](Into-the-Forest.mp3)
 
-All four files use 1080p H.264 video at 30 fps, stereo AAC, selectable English captions and chapter markers. The main cuts share [these captions](Sloth-Terminal.en.srt). Separate captions are available for the [quick connection](Studio-Connection.en.srt) and the [extended Studio tour](Studio-Tour.en.srt).
+All five films use 1080p H.264 video at 30 fps, stereo AAC, selectable English captions and chapter markers. [Firefly captions](Firefly.en.srt) are also available separately. The original main cuts share [these captions](Sloth-Terminal.en.srt). Separate captions are available for the [quick connection](Studio-Connection.en.srt) and the [extended Studio tour](Studio-Tour.en.srt).
 
 [Re-edit the films offline](edit/README.md) · [Trailer still](Poster.png) · [Connection still](Connect.png)
 
 ## Production
 
-The opening of the main film uses [Muse Video 2](https://fal.ai/models/meta/muse-video-2/text-to-video) and the original instrumental uses [Lyria 3.5](https://fal.ai/models/google/lyria-3.5). Sarah narrates and George reads the model's words using [ElevenLabs Eleven v3](https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3/api). All three models were accessed through fal. The speech was generated separately from Qwen.
+The openings of Firefly and the main film use [Muse Video 2](https://fal.ai/models/meta/muse-video-2/text-to-video) and the original instrumental uses [Lyria 3.5](https://fal.ai/models/google/lyria-3.5). Sarah narrates and George reads the model's words using [ElevenLabs Eleven v3](https://fal.ai/models/fal-ai/elevenlabs/tts/eleven-v3/api). All three models were accessed through fal. The speech was generated separately from Qwen.
 
-The terminal sequences use recorded pseudo-terminal states from the compiled app, recomposed for 16:9 with a moving camera, key hints and sound design. The real runs are retimed for clarity. The training, evaluation and export sequence uses typeset excerpts from actual logs, accompanied by animated diagrams. The CRT cuts use the application's [native shader](../native/glass.frag).
+The terminal sequences use recorded pseudo-terminal states from the compiled app, recomposed for 16:9 with a moving camera, key hints and sound design. The real runs are retimed for clarity. The original main film’s training, evaluation and export sequence uses typeset excerpts from actual logs, accompanied by animated diagrams. The CRT cuts use the application's [native shader](../native/glass.frag).
+
+## Firefly
+
+[Watch the 72-second film](https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v0.2.0/Firefly.mp4) · [English captions](Firefly.en.srt) · [Animated preview](Firefly.webp)
+
+Firefly follows one real training job through two terminal sessions. We used Sloth with an authenticated, local Unsloth Studio 2026.12.11 server and a CPU-only PyTorch installation. The edit retimes 477 recorded terminal states and adds the camera, command lettering, key hints and music. It reuses the original Muse opening, ElevenLabs narration and Lyria score.
+
+| Time | What happened |
+| --- | --- |
+| 00:00 | Open `sloth endpoint`, then connect to the Sequoia profile. |
+| 00:06 | Choose Qwen2.5-0.5B-Instruct and inspect [four training examples](forest.jsonl). |
+| 00:13 | Set rank 16 LoRA, 12 steps, batch size 1, context length 256 and a save interval of 6 steps. |
+| 00:18 | Review the server’s memory estimate and token preview. |
+| 00:22 | Launch the run and follow the loss chart and events. |
+| 00:30 | Close the terminal at step 4. Run `sloth watch --profile Sequoia` to reconnect at step 5. |
+| 00:38 | Check the metrics and choose the final checkpoint. |
+| 00:42 | Load the checkpoint for inference. |
+| 00:45 | Send one prompt with the adapter off and on. **Ctrl T** highlights the words unique to each reply. |
+| 00:58 | Prepare the checkpoint for export and save the LoRA weights on the server. |
+| 01:06 | Return to the lake. |
+
+Training loss moved from 3.5346 to 1.141. Four records cannot establish a quality improvement. In rehearsal, the first prompt asked for a two-word forest name and both replies said “Lunar Grove.” The final run reproduced the same adapter weights. The film uses a longer prompt about following a trail in moonlight. The replies are the model's own words.
+
+The exported adapter and step 12 checkpoint had identical SHA-256 hashes. In a separate run, we also asked Studio to stop and save at step 5, resumed from that checkpoint and watched steps 6–12 complete. Closing the terminal alone leaves training in progress.
 
 ## Main film · 72 seconds
 

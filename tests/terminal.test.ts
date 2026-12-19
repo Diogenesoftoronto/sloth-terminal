@@ -155,3 +155,53 @@ test.skipIf(!binary || !process.env.TEST_SLOTH_CRT)(
   },
   10000,
 );
+test("terminal connects by profile, runs a filtered command, and leaves the server running on exit", async () => {
+  const requests: string[] = [];
+  const studio = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    fetch(req) {
+      const url = new URL(req.url);
+      requests.push(url.pathname);
+      if (url.pathname === "/v1/models")
+        return Response.json({ data: [{ id: "Pine", loaded: true }] });
+      if (url.pathname === "/api/train/status")
+        return Response.json({
+          job_id: "job-forest",
+          phase: "training",
+          is_training_running: true,
+          details: { step: 8, total_steps: 100, loss: 2.4 },
+          metric_history: { steps: [1, 8], loss: [4.6, 2.4] },
+        });
+      return new Response(null, { status: 404 });
+    },
+  });
+  const previous = process.env.SLOTH_STUDIO_URL;
+  try {
+    process.env.SLOTH_STUDIO_URL = "http://127.0.0.1:" + studio.port;
+    await terminal(
+      ["endpoint", "--profile", "From environment", "--still", "--emacs"],
+      async ({ key, wait, exit, resize }) => {
+        await wait("Choose a model");
+        key("?");
+        await wait("Commands");
+        key("live");
+        await wait("Live training");
+        key("\r");
+        await wait("job-forest");
+        key("2");
+        await wait("Studio messages");
+        resize(54, 21);
+        await wait("Step 8 / 100");
+        key("q");
+        await exit();
+      },
+    );
+    expect(requests).toContain("/api/train/status");
+    expect(requests).not.toContain("/api/train/stop");
+  } finally {
+    if (previous === undefined) delete process.env.SLOTH_STUDIO_URL;
+    else process.env.SLOTH_STUDIO_URL = previous;
+    studio.stop(true);
+  }
+}, 15000);

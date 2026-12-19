@@ -636,3 +636,78 @@ export function orbit(width: number, rows: number, t: number, seed = 0): Row[] {
   }
   return c.rows();
 }
+
+// A pair of lantern balloons cross the valley. The same wind drives the
+// ribbons and the reflections, with the basket trailing the canopy.
+export function crossing(
+  width: number,
+  rows: number,
+  t: number,
+  side?: number,
+): Row[] {
+  const c = new Canvas(width, rows * 2);
+  const clock = t + (side === 1 ? 85 : 0);
+  valley(c, clock);
+  const scale = min(1.7, rows / 9, width / 39);
+  const balloon = (
+    x: number,
+    y: number,
+    s: number,
+    purple: boolean,
+    phase: number,
+  ) => {
+    const accent = purple ? violet : mint;
+    const shadow = purple ? "#604684" : "#107e76";
+    const sun = purple ? "#ed99b5" : "#5bce98";
+    const drift = sin(phase) * 0.65 * s;
+    const at = (u: number, v: number) => [x + u * s, y + v * s] as const;
+    const oval = (u: number, v: number, r: number, h: number, color: string) =>
+      c.ellipse(...at(u, v), s * r, s * h, color);
+    const segment = (
+      a: number,
+      b: number,
+      d: number,
+      e: number,
+      color: string,
+    ) => c.stroke(...at(a, b), ...at(d, e), color);
+    for (const d of [-1, 1]) segment(d * 2.5, 2, d + drift, 6, "#875e62");
+    oval(0, 0, 4.2, 4.5, shadow);
+    oval(-0.5, -0.6, 3.6, 3.84, sun);
+    oval(-0.5, -0.3, 1.85, 4.56, accent);
+    segment(-1, -3, -2, -2, ice);
+    for (let u = -3; u <= 3; u++)
+      c.dot(...at(u, 1.6 - 0.12 * u * u), u % 2 ? gold : ice);
+    c.dot(...at(drift, 4), sin(phase * 7) > 0 ? ice : gold);
+    segment(-1 + drift, 5, 1 + drift, 5, "#d78655");
+    segment(-1 + drift, 6, 1 + drift, 6, "#714055");
+    for (let u = 0; u < 7 * s; u++) {
+      const bend = sin(phase * 4 - u * 0.64);
+      c.dot(x - 3 * s - u, y + s * 0.7 + bend, u % 3 ? shadow : accent);
+    }
+    if (y + 6 * s < c.h * 0.8)
+      for (let j = round(c.h * 0.84); j < c.h; j++) {
+        const ripple = sin(phase * 4 + j * 2);
+        c.dot(x + ripple * 1.4, j, ripple > 0.7 ? accent : shadow);
+      }
+  };
+  const phase = clock * 0.048;
+  if (side === undefined && width >= 65 && rows >= 9) {
+    sloth(c, t, width * 0.81, min((rows * 2 - 1) / 18, width / 83));
+  }
+  balloon(
+    width * ((side === 1 ? 0.61 : 0.29) + 0.14 * sin(phase * 0.39)),
+    rows * (0.65 + 0.09 * cos(phase)),
+    scale,
+    side === 1,
+    phase,
+  );
+  if (width >= 61 && side === undefined)
+    balloon(
+      width * (0.49 + 0.08 * cos(phase * 0.24)),
+      rows * (0.47 + 0.085 * sin(phase * 0.8)),
+      scale * 0.57,
+      true,
+      phase + 5,
+    );
+  return c.rows();
+}

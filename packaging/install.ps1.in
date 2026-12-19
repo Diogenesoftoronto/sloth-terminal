@@ -1,0 +1,53 @@
+# Run in a child scope so the installer leaves caller preferences alone.
+& {
+    $ErrorActionPreference = 'Stop'
+    $version = '@version@'
+    $release = "https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v$version"
+    $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+    switch ($arch) {
+        'X64'   { $platform = 'windows-x64';   $expected = '@windows-x64@' }
+        'Arm64' { $platform = 'windows-arm64'; $expected = '@windows-arm64@' }
+        default { throw "Sloth needs Windows x64 or ARM64." }
+    }
+    $prefix = if ($env:SLOTH_PREFIX) { $env:SLOTH_PREFIX } else { Join-Path $env:LOCALAPPDATA 'Programs' }
+    if (-not [IO.Path]::IsPathRooted($prefix)) { throw 'Use an absolute SLOTH_PREFIX.' }
+    $root = Join-Path $prefix 'SlothTerminal'
+    $stage = Join-Path $root ('.install-' + [Guid]::NewGuid())
+    $target = Join-Path $root ("$version-$platform-" + $expected.Substring(0, 12))
+    $bin = Join-Path $target 'bin'
+    $exe = Join-Path $bin 'sloth.exe'
+    New-Item -ItemType Directory -Path $stage -Force | Out-Null
+    try {
+        Write-Host "Sloth $version  /  $platform"
+        $archive = Join-Path $stage 'sloth.zip'
+        $ProgressPreference = 'SilentlyContinue'
+        Invoke-WebRequest -UseBasicParsing -Uri "$release/sloth-terminal-$platform.zip" -OutFile $archive
+        if ((Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash -ne $expected) {
+            throw 'Checksum mismatch. No commands changed.'
+        }
+        Expand-Archive -LiteralPath $archive -DestinationPath $stage
+        if (-not (Test-Path -LiteralPath $target)) {
+            Move-Item -LiteralPath (Join-Path $stage 'sloth-terminal') -Destination $target
+        } else {
+            $download = Join-Path $stage 'sloth-terminal/bin/sloth.exe'
+            if ((Get-FileHash -LiteralPath $download).Hash -ne (Get-FileHash -LiteralPath $exe).Hash) {
+                throw "Installed file changed. Move $target aside before reinstalling."
+            }
+        }
+        if ((& $exe --version) -ne "sloth $version") { throw 'The downloaded command could not run.' }
+        if (-not $env:SLOTH_NO_PATH) {
+            $old = [Environment]::GetEnvironmentVariable('Path','User')
+            $managed = '^' + [regex]::Escape($root) + '[\\/]\d+\.\d+\.\d+-windows-(arm64|x64)-[0-9a-f]{12}[\\/]bin[\\/]?$'
+            function Get-SlothTerminalPath([string] $current) {
+                $parts = @($current -split ';' | Where-Object { $_ -and $_ -notmatch $managed })
+                return ((@($bin) + $parts) -join ';')
+            }
+            [Environment]::SetEnvironmentVariable('Path', (Get-SlothTerminalPath $old), 'User')
+            $env:Path = Get-SlothTerminalPath $env:Path
+        }
+        Write-Host "Installed $exe"
+        Write-Host 'Try sloth endpoint or sloth --help.'
+    } finally {
+        Remove-Item -LiteralPath $stage -Force -Recurse -ErrorAction SilentlyContinue
+    }
+}

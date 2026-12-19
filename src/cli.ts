@@ -1,4 +1,7 @@
 #!/usr/bin/env bun
+import { remoteCommands, remoteEntry } from "./studio-cli";
+import type { Destination } from "./desk";
+import metadata from "../package.json";
 import { parse } from "@bomb.sh/args";
 import { spawnSync } from "node:child_process";
 import { shell } from "./model";
@@ -115,12 +118,21 @@ function draw(frame: number) {
   if (output) process.stdout.write(output);
 }
 
-if (
-  (verb === "endpoint" && rest.some((x) => x === "--help" || x === "-h")) ||
+if (verb === "--version" || verb === "-V") {
+  console.log("sloth " + metadata.version);
+} else if (
+  (remoteCommands.includes(verb) &&
+    rest.some((x) => x === "--help" || x === "-h")) ||
   (["help", "-h", "--help"].includes(verb) &&
-    ["endpoint", "endpoints", "remote"].includes(rest[0]))
+    [...remoteCommands, "endpoints", "remote"].includes(rest[0]))
 ) {
-  console.log(endpointGuide());
+  console.log(endpointGuide(remoteCommands.includes(verb) ? verb : rest[0]));
+} else if (remoteCommands.includes(verb)) {
+  try {
+    await remoteEntry(verb as Destination, rest, exe);
+  } catch (e) {
+    die((e as Error).message);
+  }
 } else if (
   ["help", "--help", "-h"].includes(verb) ||
   (verb === undefined && !process.stdout.isTTY)
@@ -213,20 +225,14 @@ if (
   } catch {
     die("Start Studio locally and set SLOTH_STUDIO_PORT if needed.", 1);
   }
-} else if (["art", "tui", "endpoint"].includes(verb) || !verb) {
+} else if (["art", "tui"].includes(verb) || !verb) {
   const opts = parse(rest, {
     boolean: ["setup", "still", "vim", "emacs", "arrows"],
   });
   const allowed =
     verb === "art"
       ? ["--still"]
-      : [
-          ...(verb === "endpoint" ? [] : ["--setup"]),
-          "--still",
-          "--vim",
-          "--emacs",
-          "--arrows",
-        ];
+      : ["--setup", "--still", "--vim", "--emacs", "--arrows"];
   const bad = rest.find((a) => !allowed.includes(a));
   if (bad) {
     const tip = nearest(bad, allowed);
@@ -278,11 +284,7 @@ if (
     }
   } else {
     if (!process.stdin.isTTY || !process.stdout.isTTY)
-      die(
-        verb === "endpoint"
-          ? "Open sloth endpoint in a terminal. See sloth endpoint --help."
-          : "An interactive terminal is required. Use sloth --help.",
-      );
+      die("An interactive terminal is required. Use sloth --help.");
     if ([opts.vim, opts.emacs, opts.arrows].filter(Boolean).length > 1)
       die("Choose one keymap.");
     const { launch } = await import("./tui");
@@ -297,7 +299,6 @@ if (
           : opts.arrows
             ? "Arrows"
             : undefined,
-      verb === "endpoint" ? "endpoint" : undefined,
     );
   }
 } else if (verb === "--print") console.log(shell(rest));

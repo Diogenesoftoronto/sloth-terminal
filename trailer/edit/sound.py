@@ -151,8 +151,10 @@ def mixFilm(name, secs, track_start, vol, master, srtn):
     g[:22] *= np.linspace(0, 1, 22)
     g[-175:] *= np.linspace(1, 0, 175)
     add(0, mus * np.repeat(g, 480)[:, None])
-    if name == "film":
+    if name in ("film", "run"):
         amb = read(ASSETS / "muse.mp4", 2)
+        if name == "run":
+            amb = amb[: round(2.2 * R)]
         amb[-24000:] *= np.linspace(1, 0, 24000)[:, None]
         add(0, amb, 0.26)
 
@@ -174,6 +176,14 @@ def mixFilm(name, secs, track_start, vol, master, srtn):
     elif name == "tour":
         for i in range(1, 15):
             clack(60.25 + i / 12)
+    elif name == "run":
+        for start, speed, count in (
+            (0.31, 0.094, 14),
+            (29.86, 0.045, 30),
+            (68.37, 0.091, 14),
+        ):
+            for i in range(count):
+                clack(start + speed * i)
     else:
         for i in range(1, 15):
             clack(24.52 + i / 14)
@@ -203,6 +213,36 @@ def mixFilm(name, secs, track_start, vol, master, srtn):
             59.95,
         ]
         if name == "tour"
+        else [
+            1.95,
+            3.48,
+            5.92,
+            8.96,
+            10.42,
+            12.85,
+            17.92,
+            19.5,
+            21.3,
+            22.46,
+            29.9,
+            31.5,
+            32.64,
+            38.2,
+            39.86,
+            41.31,
+            42.48,
+            45.5,
+            46.5,
+            50.4,
+            55.21,
+            57.4,
+            58.59,
+            60.98,
+            63.64,
+            66.21,
+            67.37,
+        ]
+        if name == "run"
         else [6.88, 9.55, 12.45, 19.22, 27.24, 34, 39, 45.4, 55.4, 56.55, 65.53, 67.3]
         if name == "film"
         else [1.2, 4.6, 5.8, 8.45, 10, 12.85, 17.52, 19.26, 22.61, 23.81]
@@ -213,6 +253,8 @@ def mixFilm(name, secs, track_start, vol, master, srtn):
     for t in (
         [4.46, 13, 16.78, 23.94, 30.65, 41.64, 53.87, 60.12]
         if name == "tour"
+        else [3.77, 10.55, 18.2, 25.68, 31.52, 37.74, 44.97, 55.09, 64.72, 67.56]
+        if name == "run"
         else [6.9, 18.91, 36.2, 43.84, 48.58, 54.37, 67.46]
         if name == "film"
         else [4.6, 8.97, 19.26, 24.1]
@@ -252,3 +294,19 @@ def mix_all():
     for i, (t, source) in enumerate(assign):
         parts["tour-" + str(i)] = (t, *parts[source][1:])
     mixFilm("tour", 64, 9.21, 0.928, "tour-master.wav", "tour.srt")
+    # Reuse complete takes from the original ElevenLabs sessions.
+    for i, (t, source) in enumerate(
+        [
+            (0.18, "film-00"),
+            (4.62, "film-01"),
+            (6.63, "film-03"),
+            (12.32, "film-06"),
+            (32.32, "link-04"),
+            (40.72, "film-08"),
+            (45.67, "link-02"),
+            (66.75, "film-15"),
+            (68.83, "film-16"),
+        ]
+    ):
+        parts["run-" + str(i)] = (t, *parts[source][1:])
+    mixFilm("run", 72, 0, 0.98, "run-master.wav", "run.srt")

@@ -8,6 +8,9 @@ export function launchCrt(args: string[]) {
         "",
         "  sloth crt                     Open the native workspace",
         "  sloth crt endpoint            Choose a Studio connection",
+        "  sloth crt watch               Reconnect to a training run",
+        "  sloth crt finetune            Plan a remote fine-tune",
+        "  sloth crt compare             Compare two models",
         "  sloth crt open train          Edit a training draft",
         "  sloth crt art                 Visit the lake",
         "  sloth crt --snapshot ui.png   Capture a single frame",
@@ -43,9 +46,18 @@ export function launchCrt(args: string[]) {
   }
   if (!args.length || args[0].startsWith("-")) args = ["tui", ...args];
   if (
-    !["tui", "open", "endpoint", "endpoints", "remote", "art", "demo"].includes(
-      args[0],
-    ) ||
+    ![
+      "tui",
+      "open",
+      "endpoint",
+      "endpoints",
+      "remote",
+      "watch",
+      "finetune",
+      "compare",
+      "art",
+      "demo",
+    ].includes(args[0]) ||
     args.includes("--help") ||
     args.includes("-h") ||
     (args[0] === "art" && args.includes("--still"))

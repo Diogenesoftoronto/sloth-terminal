@@ -1,3 +1,7 @@
+import { compareView } from "./compare-view";
+import { wizardView } from "./wizard-view";
+import { watchView } from "./watch-view";
+import type { Run } from "./training";
 import {
   ink,
   ice,
@@ -7,6 +11,7 @@ import {
   violet,
   line,
   linkSky,
+  crossing,
   type Row,
 } from "./art";
 import { authNames, starters, type Desk } from "./desk";
@@ -128,15 +133,31 @@ export function deskView(
     "directory",
     "checkpoints",
     "training",
+    "history",
     "clear",
     "actions",
   ].includes(screen);
   let foot = "",
     info = "",
     infoColor = muted;
+  const hasCommands =
+    !d.menu &&
+    !d.busy &&
+    !d.searching &&
+    !d.request &&
+    !d.compare &&
+    !d.wizard &&
+    !d.tuning &&
+    !d.monitor?.confirming &&
+    (picker || (online && screen !== "chat" && screen !== "clear"));
   title(
     "◒  unsloth  /  " + (online ? p?.name || "Studio" : "endpoints"),
-    online ? latency : d.prefs.mode,
+    [
+      online ? latency : d.prefs.mode,
+      hasCommands && (wide ? "? commands" : "?"),
+    ]
+      .filter(Boolean)
+      .join("   "),
   );
   if (online) {
     add("   " + url, muted);
@@ -183,12 +204,62 @@ export function deskView(
       ]);
     else title(d.filter.value ? "Results  /  " + d.filter.value : s, count);
   };
-  if (d.request) {
+  if (d.menu) {
+    const menu = d.menu,
+      matches = menu.matches;
+    title(
+      "Commands",
+      matches.length ? menu.row + 1 + " / " + matches.length : "0 results",
+    );
+    rows.push([
+      ["  / ", mint],
+      ...slot(menu.query.value, menu.query.cursor, w - 5),
+    ]);
+    if (tall) add();
+    for (const i of windowed(matches.length, menu.row, room())) {
+      const action = matches[i];
+      const key =
+        action.key === "return"
+          ? "↵"
+          : action.key === "space"
+            ? "Space"
+            : action.key.toUpperCase();
+      rows.push(
+        item(
+          i,
+          menu.row,
+          w,
+          action.title,
+          wide ? action.detail : "",
+          Math.floor(w * 0.32),
+          cell(key, 6),
+        ),
+      );
+    }
+    if (!matches.length) add("  No matches. ^U clears the filter.", gold);
+    info =
+      !wide && matches[menu.row]
+        ? matches[menu.row].detail
+        : "Type to filter   ·   Tab / Shift Tab or ^N / ^P to move";
+    foot = "↵ open   ↑↓ select   ^U clear   Esc close";
+  } else if (d.compare) {
+    const page = compareView(d.compare, w, room(), t);
+    rows.push(...page.rows);
+    info = page.info;
+    foot = page.foot;
+    if (d.compare.message || d.compare.collision) infoColor = gold;
+  } else if (d.request) {
     const preview = d.request.render(w, room());
     rows.push(...preview.rows);
     info = preview.info;
     foot = preview.foot;
     if (d.request.message) infoColor = gold;
+  } else if (d.wizard) {
+    const page = wizardView(d.wizard, w, room(), t, p.name, d.busy);
+    rows.push(...page.rows);
+    foot = page.foot;
+    info = page.info;
+    if (d.wizard.message) infoColor = gold;
   } else if (d.tuning) {
     title("Chat settings", d.model?.name || "");
     rows.push(...d.tuning.render(w, room()));
@@ -201,7 +272,13 @@ export function deskView(
       : "Tab move  ^S apply  Esc cancel";
   } else if (picker) {
     title(
-      "Connect to Studio",
+      d.destination === "watch"
+        ? "Watch training"
+        : d.destination === "finetune"
+          ? "Fine-tune on Studio"
+          : d.destination === "compare"
+            ? "Compare models"
+            : "Connect to Studio",
       d.profiles.length +
         " " +
         (d.profiles.length === 1 ? "address" : "addresses"),
@@ -209,7 +286,7 @@ export function deskView(
     if (H >= 18)
       add(
         wide
-          ? "Choose a server for models, chat and training, or paste a URL."
+          ? "Paste a URL   ·   N fine-tune   W watch   P compare   F2 models"
           : "Choose a server or paste a URL.",
         muted,
       );
@@ -241,11 +318,13 @@ export function deskView(
           (checked.count === 1 ? " model" : " models")
         : row.source === "local"
           ? "Local Studio"
-          : row.source
-            ? "From environment"
-            : row.url === d.recent
-              ? "Recently used"
-              : new URL(row.url).host;
+          : row.source === "command"
+            ? "This invocation"
+            : row.source
+              ? "From environment"
+              : row.url === d.recent
+                ? "Recently used"
+                : new URL(row.url).host;
       rows.push(
         item(i, d.index, w, row.name, detail, Math.floor(w * 0.31), status),
       );
@@ -285,20 +364,39 @@ export function deskView(
       add(p.url, ice);
       add(authNames[p.auth], muted);
     } else add(p.url, ice);
-    info = !p
-      ? "Enter an address to create a profile. You can test it before chatting."
-      : d.failed.get(p.url) ||
-        (p?.auth === "environment"
-          ? "Enter sends UNSLOTH_API_KEY to this address."
-          : "E to set a key. Connecting only reads the model list.");
+    const mark = p ? d.marks.get(p.url) : undefined;
+    info =
+      d.requestedJob && d.destination === "watch"
+        ? "Open " +
+          d.requestedJob +
+          (p?.auth === "environment" ? "  ·  uses UNSLOTH_API_KEY" : "")
+        : mark
+          ? "W  Reconnect to " +
+            mark.job +
+            (mark.step !== undefined ? "  ·  step " + mark.step : "") +
+            (p.auth === "environment" ? "  ·  uses UNSLOTH_API_KEY" : "")
+          : !p
+            ? "Enter an address to create a profile. You can test it before chatting."
+            : d.failed.get(p.url) ||
+              (p?.auth === "environment"
+                ? "Enter sends UNSLOTH_API_KEY to this address."
+                : d.destination === "watch"
+                  ? "Read the job status and follow training on this server."
+                  : d.destination === "finetune"
+                    ? "Explore models and datasets. You review the run before launch."
+                    : "E to set a key. Connecting only reads the model list.");
     foot = !p
       ? "↵ add endpoint   Esc back"
       : wide
         ? nav +
-          " move   ↵ connect   A add   E edit   " +
+          (d.destination === "watch"
+            ? " move   ↵ watch   A add   E edit   "
+            : " move   ↵ connect   A add   E edit   ") +
           (p.source ? "" : "D remove   ") +
           "Esc back"
-        : "↵ connect  A add  E edit  Esc back";
+        : d.destination === "watch"
+          ? "↵ watch  A add  E edit  Esc back"
+          : "↵ connect  A add  E edit  Esc back";
   } else if (screen === "edit") {
     title(
       d.editing < 0 ? "Add endpoint" : "Edit endpoint",
@@ -492,55 +590,84 @@ export function deskView(
       ? "↵ finish search   Esc clear"
       : "↵ open   [ ] tabs   / search   F3 API   Esc back";
   } else if (screen === "training") {
-    const run = d.training!;
-    title("Training", run.phase.toUpperCase());
-    if (tall) add();
-    const step = run.step ?? 0,
-      total = run.total;
-    const percent =
-      total && total > 0 ? Math.min(1, Math.max(0, step / total)) : 0;
-    if (run.job) badge("Run", run.job);
-    badge(
-      "Step",
-      run.step === undefined ? "—" : step + (total ? " / " + total : ""),
-      mint,
-    );
-    if (total && total > 0) {
-      const n = w - 12,
-        filled = Math.round(n * percent);
-      rows.push([
-        ["  " + "━".repeat(filled), mint],
-        ["━".repeat(n - filled), line],
-        ["  " + Math.round(percent * 100) + "%", mint],
-      ]);
+    const page = watchView(d.monitor!, w, room(), t, d.prefs.motion);
+    rows.push(...page.rows);
+    foot = page.foot;
+    info = page.info;
+    if (d.monitor?.warning) infoColor = gold;
+  } else if (screen === "history") {
+    const matches = d.choices as Run[];
+    searchTitle("Training history", matches.length);
+    if (tall)
+      add(
+        "  " +
+          d.historyTotal +
+          (d.historyTotal === 1 ? " run" : " runs") +
+          "   ·   Page " +
+          (1 + Math.floor(d.offset / 50)) +
+          "   ·   Filter this page with /",
+        muted,
+      );
+    const extra = room() >= 8 ? 4 : 0;
+    for (const i of windowed(matches.length, d.row, room() - extra)) {
+      const r = matches[i];
+      rows.push(
+        item(
+          i,
+          d.row,
+          w,
+          r.name,
+          r.detail,
+          Math.floor(w * 0.38),
+          r.active ? "● " : r.resumable ? "↻ " : "◷ ",
+        ),
+      );
     }
-    if (room() >= 4) {
-      badge("Loss", run.loss === undefined ? "—" : String(run.loss), gold);
-      badge("Rate", run.lr === undefined ? "—" : run.lr.toExponential(3));
-      if (room() >= 4) add();
-      if (run.history.length) add("  " + sparkline(run.history, w - 4), mint);
-      else add("  No loss samples yet.", muted);
-    }
-    if (room() > 2) {
+    const selected = matches[d.row];
+    if (!selected)
+      add(
+        d.filter.value
+          ? "No matches. Esc clears the search."
+          : "No saved runs on this server.",
+        gold,
+      );
+    if (selected && extra) {
       add();
-      add("  " + run.message, ice);
+      badge("Model", selected.model || selected.value);
+      badge("Started", selected.when);
+      if (selected.history.length)
+        badge("Loss", sparkline(selected.history, w - 20), mint);
     }
-    info = "Read-only snapshot   ·   R refresh";
-    foot = "C checkpoints   F3 API   Esc models";
+    info = selected?.resumable
+      ? "M resumes from the saved checkpoint. D copies the settings to a fresh run."
+      : selected?.blocked || selected?.value || "T opens current training";
+    foot = d.searching
+      ? "↵ finish search   Esc clear"
+      : "↵ inspect   " +
+        (selected?.resumable ? "M resume   " : "") +
+        "D duplicate   / filter   [ ] pages   Esc back";
   } else {
     const matches = d.choices;
     const models = screen === "models";
     const dir = screen === "directory";
     searchTitle(
-      models ? "Choose a model" : dir ? d.group || "Studio API" : "Checkpoints",
+      models
+        ? d.pickingA
+          ? "Playground  /  Choose model A"
+          : "Choose a model"
+        : dir
+          ? d.group || "Studio API"
+          : "Checkpoints",
       matches.length,
     );
     if (H >= 18) {
       if (models)
         add(
-          w >= 70
-            ? "Chat   ·   T training   ·   C checkpoints   ·   F3 API   ·   F5 actions"
-            : "T train   C runs   F3 API   F5 actions",
+          w >= 78
+            ? "N fine-tune   P compare   T live   U runs   C saves   I load   F3 API   F5 more"
+            : w >= 52
+              ? "N tune  P compare  T live  U runs  F3 API  F5 more"
+              : "N tune  P compare  T live",
           muted,
         );
       else if (dir)
@@ -580,7 +707,7 @@ export function deskView(
       );
       if (models && !d.filter.value && room() > 2)
         paragraph(
-          "Press F5 to find Load a model, then return and press R to refresh.",
+          "Press I to load a model by name or path. Press C to open a saved checkpoint.",
         );
     }
     if (extra && matches[d.row]) {
@@ -588,21 +715,30 @@ export function deskView(
       badge("Model", matches[d.row].value, mint);
       badge("Details", matches[d.row].detail);
     }
+    if (models && !d.searching && room() >= 7 && w >= 40) {
+      space(Math.min(13, room() - 1));
+      rows.push(...crossing(w, Math.min(room(), 13), t));
+    }
     info =
       (models ? matches[d.row]?.detail : matches[d.row]?.value) ||
       "R refresh   ·   Esc back";
     if (models && extra && matches[d.row])
-      info = "Press Enter to chat. Each model keeps a separate draft.";
+      info = d.pickingA
+        ? "Choose the first model. Both will receive the same prompt."
+        : "Press Enter to chat. Each model keeps a separate draft.";
     foot = d.searching
       ? "↵ finish search   Esc clear"
       : models
         ? wide
-          ? nav + " move   ↵ chat   / filter   R refresh   Esc endpoints"
+          ? nav +
+            (d.pickingA
+              ? " move   ↵ select A   / filter   R refresh   Esc cancel"
+              : " move   ↵ chat   / filter   R refresh   Esc endpoints")
           : "↵ chat  / find  R refresh  Esc back"
         : dir
           ? "↵ inspect   C copy route   / search   Esc back"
-          : "↵ copy path   / filter   R refresh   Esc back";
-    if (!wide && models && H < 18) info = "T train  C runs  F3 API  F5 actions";
+          : "I load   E export   ↵ copy path   / filter   Esc back";
+    if (!wide && models && H < 18) info = "N tune  P compare  ? more";
   }
   if (d.busy) {
     info =
@@ -613,7 +749,12 @@ export function deskView(
         ? "  ·  " + d.request.bytes.toLocaleString("en-US") + " bytes"
         : "");
     infoColor = mint;
-    foot = "Esc cancel" + (screen === "chat" ? "   PgUp/Dn scroll" : "");
+    foot =
+      d.wizard?.stage === "pending"
+        ? "Esc stop waiting"
+        : d.compare?.stage === "prompt"
+          ? "Esc stop   Tab focus   PgUp/Dn scroll"
+          : "Esc cancel" + (screen === "chat" ? "   PgUp/Dn scroll" : "");
   }
   if (d.message) {
     info = d.message;

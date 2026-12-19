@@ -158,7 +158,7 @@ test("sky changes over time and reduced motion freezes it", () => {
 });
 test("Textbook discovers and renders every story through OpenTUI", async () => {
   const registry = await buildRegistry();
-  expect(registry.allStories.length).toBe(9);
+  expect(registry.allStories.length).toBe(15);
   const { renderer, renderOnce, captureCharFrame } = await createTestRenderer({
     width: 92,
     height: 30,

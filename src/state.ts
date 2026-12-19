@@ -349,13 +349,23 @@ export class Session {
     if (n === "q" && !k.ctrl) return this.exit();
     if (
       n === "f4" ||
-      (!k.ctrl && n === "e" && ["ready", "home"].includes(this.page))
+      (!k.ctrl &&
+        ["e", "w", "n", "p"].includes(n) &&
+        ["ready", "home"].includes(this.page))
     ) {
       if (this.page === "ready") {
         this.go("home");
         this.save(this.prefs);
       }
-      this.desk.open();
+      this.desk.open(
+        n === "n"
+          ? "finetune"
+          : n === "p"
+            ? "compare"
+            : n === "w"
+              ? "watch"
+              : "endpoint",
+      );
       return;
     }
     const nav = direction(

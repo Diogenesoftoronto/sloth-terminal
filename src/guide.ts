@@ -119,6 +119,9 @@ export function guide(exe: string | null) {
     mast("TERMINAL", note),
     pair("sloth", "Open the workspace"),
     pair("sloth endpoint", "Connect to Studio and chat with a remote model"),
+    pair("sloth watch", "Reconnect to a training dashboard"),
+    pair("sloth finetune", "Inspect data, plan memory and launch training"),
+    pair("sloth compare", "Stream two answers to a shared prompt"),
     pair("sloth demo", "Try a guided LoRA dry run"),
     pair("sloth open <name>", "Open a form with optional arguments"),
     pair("sloth models [term]", "Browse local files and Hub picks"),
@@ -141,21 +144,105 @@ export function guide(exe: string | null) {
     .filter((l, i, a) => l || i < a.length - 1)
     .join("\n");
 }
-export function endpointGuide() {
+export function endpointGuide(verb = "endpoint") {
+  const connection = [
+    "",
+    pair("--profile <name>", "Use a saved name or its exact URL"),
+    pair("--url <url>", "Use a Studio address for this invocation"),
+    pair("--key-env", "Send UNSLOTH_API_KEY to the named profile or URL"),
+    dim("  --still    --vim    --emacs    --arrows"),
+  ];
+  if (verb === "watch")
+    return [
+      mast("WATCH", "Reconnect to a run without interrupting training."),
+      pair("sloth watch", "Pick a server and reopen its last watched job"),
+      pair("--job <id>", "Select a specific live or archived run"),
+      pair("--json", "Print the current metrics and device snapshot"),
+      pair("--follow", "Write compact JSON lines until training finishes"),
+      "",
+      pair("1 / 2 / 3 / 4", "Overview, events, devices and metrics"),
+      pair("Space / R", "Pause the display or refresh the connection"),
+      pair("T / W / U", "Current job, bookmarked job or history"),
+      pair("X then Y", "Stop and save the displayed job"),
+      pair("M / D", "Resume a saved run or reuse its settings"),
+      pair("C", "Open checkpoints for inference or export"),
+      ...connection,
+      "",
+      tint("  sloth watch --profile Sequoia --follow"),
+    ].join("\n");
+  if (verb === "finetune")
+    return [
+      mast("FINE-TUNE", "From a base model to a monitored run."),
+      pair("sloth finetune", "Open the five-step Studio guide"),
+      pair("I / Enter", "Type a model ID or select weights on the server"),
+      pair("O / I in datasets", "Upload a file or choose a Hub dataset"),
+      pair("[ ]", "Inspect sample rows or tokenized examples"),
+      pair("S in settings", "Set up a one-step test before a longer run"),
+      pair("Enter", "Ask Studio to estimate memory and review"),
+      pair("V / F3 / Ctrl Y", "Preview tokens, edit all fields or copy JSON"),
+      pair("Y", "Submit the reviewed run and start watching"),
+      ...connection,
+      "",
+      tint("  sloth finetune --profile Sequoia --vim"),
+    ].join("\n");
+  if (verb === "compare")
+    return [
+      mast("COMPARE", "Run one prompt with the same settings on both sides."),
+      pair("sloth compare", "Pick a server and choose models A and B"),
+      pair(
+        "E / A",
+        "Choose another endpoint or compare a loaded LoRA with its base",
+      ),
+      pair("Ctrl S / Ctrl O", "Cycle prompt ideas or adjust shared settings"),
+      pair("Enter / Esc", "Send a prompt or interrupt generation"),
+      pair("Tab / PgUp / PgDn", "Focus a reply and scroll it"),
+      pair(
+        "Ctrl T / Ctrl Y",
+        "Highlight unique words or copy the focused reply",
+      ),
+      pair("Ctrl R", "Retry only failed or interrupted replies"),
+      pair("F2", "Choose a different model B"),
+      ...connection,
+      "",
+      tint("  sloth compare --profile Sequoia --emacs"),
+    ].join("\n");
   return [
     mast("STUDIO", "Choose a saved server or add a new one."),
     pair("sloth endpoint", "Pick a Studio server, then a model"),
+    pair("sloth endpoint list", "List saved and suggested servers · --json"),
+    pair("sloth watch", "Reconnect to live training or inspect a saved job"),
+    pair("sloth finetune", "Plan and review a new training job"),
+    pair("sloth compare", "Choose models A and B for a shared prompt"),
+    pair(
+      "sloth watch --json",
+      "One current snapshot · --job <id> for a specific run",
+    ),
+    pair(
+      "sloth watch --follow",
+      "Stream changes as JSON lines until the run ends",
+    ),
     pair("sloth crt endpoint", "Open the same picker in a CRT window"),
     "",
     pair("Enter", "Connect and read the model list"),
     pair("A / E / D", "Add, edit or remove a server"),
+    pair("N / W / P", "Fine-tune, watch or compare on the selected server"),
+    pair("? or F1", "Search the commands for this screen"),
     pair("F2 / F3", "Switch models or browse the Studio API"),
     pair("F5", "Open shortcuts for models, training, data and media"),
-    pair("T / C", "Check training or browse checkpoints"),
+    pair("T / W", "Follow current training or reconnect to the saved run"),
+    pair("U / C", "Read run history or browse checkpoints"),
+    pair("N / P", "Fine-tune a model or compare two replies"),
+    pair("1–4 / Space", "Switch dashboard tabs or pause local updates"),
+    pair("X then Y", "Ask Studio to stop this job and save a checkpoint"),
+    pair(
+      "M / D in history",
+      "Resume a stopped run or copy settings into a new one",
+    ),
+    pair("I / E in checkpoints", "Load for inference or prepare an export"),
     "",
     dim("  Use HTTPS, or localhost:8888 for a local server or SSH tunnel."),
     dim("  Choose no key, UNSLOTH_API_KEY or a key for this connection."),
-    dim("  --still    --vim    --emacs    --arrows"),
+    ...connection,
   ].join("\n");
 }
 export function workflowList(term: string, json: boolean) {
@@ -247,6 +334,10 @@ export const commands = Array.from(
   new Set([
     "tui",
     "endpoint",
+    "watch",
+    "finetune",
+    "compare",
+    "--version",
     "crt",
     "open",
     "help",
@@ -280,9 +371,27 @@ export function completion(shell: string) {
   const map = new Map([
     ...flags,
     ["open", actions],
-    ["help", actions + " endpoint"],
-    ["crt", "tui open demo art endpoint --snapshot --help"],
-    ["endpoint", "--still --vim --emacs --arrows --help"],
+    ["help", actions + " endpoint watch finetune compare"],
+    [
+      "crt",
+      "tui open demo art endpoint watch finetune compare --snapshot --help",
+    ],
+    [
+      "endpoint",
+      "list --json --profile --url --key-env --still --vim --emacs --arrows --help",
+    ],
+    [
+      "watch",
+      "--json --follow --profile --job --url --key-env --still --vim --emacs --arrows --help",
+    ],
+    [
+      "finetune",
+      "--profile --url --key-env --still --vim --emacs --arrows --help",
+    ],
+    [
+      "compare",
+      "--profile --url --key-env --still --vim --emacs --arrows --help",
+    ],
     ["tui", "--setup --still --vim --emacs --arrows"],
     [
       "studio",

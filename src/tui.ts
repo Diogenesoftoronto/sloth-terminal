@@ -1,3 +1,5 @@
+import type { Destination } from "./desk";
+import type { Profile } from "./remote";
 import { elapsed } from "./guide";
 import { flows, type Recipe } from "./model";
 import { frameMs } from "./art";
@@ -21,8 +23,10 @@ export async function launch(
   setup: boolean,
   still: boolean,
   mode?: Prefs["mode"],
-  entry?: Recipe | "demo" | "endpoint",
+  entry?: Recipe | "demo" | Destination,
   values: Record<string, string> = {},
+  target?: Profile,
+  job = "",
 ) {
   const dir = configDir();
   const path = join(dir, "settings.json");
@@ -124,9 +128,11 @@ export async function launch(
     }
   };
   s.desk.init(dir);
-  if (entry === "endpoint") {
+  const remote = typeof entry === "string" && entry !== "demo";
+  if (remote) {
     s.go("home");
-    s.desk.open();
+    s.desk.open(entry, job);
+    if (target) s.desk.openProfile(target);
   } else if (entry === "demo") s.example();
   else if (entry) {
     s.home = flows.indexOf(entry);
@@ -186,8 +192,7 @@ export async function launch(
       s.spark = frame;
     const was = s.page;
     s.key(k);
-    if (entry === "endpoint" && !s.desk.active && !r.isDestroyed)
-      return s.exit();
+    if (remote && !s.desk.active && !r.isDestroyed) return s.exit();
     if (was === "ready" && s.page === "home") s.spark = frame;
     paint();
   });
@@ -200,6 +205,23 @@ export async function launch(
       (s.page === "motion" && !s.desk.active ? s.index === 0 : prefs.motion) &&
       (s.desk.active
         ? s.desk.busy ||
+          (!s.desk.menu &&
+            !s.desk.request &&
+            !s.desk.wizard &&
+            !s.desk.tuning &&
+            s.desk.screen === "models" &&
+            r.height >= 21 &&
+            (s.desk.compare
+              ? s.desk.compare.stage === "prompt" &&
+                !s.desk.compare.tuning &&
+                !s.desk.compare.prompt
+              : !s.desk.searching && r.height - s.desk.choices.length >= 21)) ||
+          (!!s.desk.wizard &&
+            !s.desk.wizard.editing &&
+            ["model", "data"].includes(s.desk.wizard.stage)) ||
+          (s.desk.screen === "training" &&
+            !s.desk.monitor?.paused &&
+            !s.desk.monitor?.data.archived) ||
           (["endpoints", "edit"].includes(s.desk.screen) && r.height >= 22)
         : (["home", "keys", "motion", "ready"].includes(s.page) &&
             r.height >= 23) ||

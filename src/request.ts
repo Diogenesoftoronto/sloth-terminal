@@ -22,6 +22,8 @@ export class RequestForm {
   input = new InputLine("", 65536);
   ready?: Prepared;
   reply?: Reply;
+  loaded?: string[];
+  checkpoint?: string;
   message = "";
   bytes = 0;
   constructor(
@@ -91,6 +93,8 @@ export class RequestForm {
         this.screen = "form";
         this.ready = undefined;
         this.reply = undefined;
+        this.loaded = undefined;
+        this.checkpoint = undefined;
         this.scroll = 0;
         return;
       }
@@ -303,6 +307,13 @@ export class RequestForm {
         lines.push(...reply.preview.split("\n").flatMap((l) => wrap(l, w - 3)));
         info = "Response preview   ·   Sensitive fields may be hidden";
         foot = "↑↓ scroll   S save raw   Esc back";
+        if (this.loaded) {
+          info = "Studio loaded the model. F2 refreshes the picker.";
+          foot = "F2 models   P compare   S save raw   Esc back";
+        } else if (this.checkpoint) {
+          info = "Checkpoint ready. Choose a format to review export settings.";
+          foot = "G GGUF   L LoRA   M merged   S save raw   Esc back";
+        }
       } else {
         add(
           this.ready!.confirm

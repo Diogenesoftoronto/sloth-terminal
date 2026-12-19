@@ -1,0 +1,36 @@
+1
+00:00:00,180 --> 00:00:04,575
+What can you do with half a billion
+parameters, and a quiet forest?
+
+2
+00:00:04,620 --> 00:00:05,813
+Let's find out.
+
+3
+00:00:06,630 --> 00:00:09,813
+Pick Qwen. It's running on a CPU.
+
+4
+00:00:12,320 --> 00:00:13,983
+Now let's teach it something.
+
+5
+00:00:32,320 --> 00:00:34,543
+Check your training runs and checkpoints.
+
+6
+00:00:40,720 --> 00:00:42,103
+There's our checkpoint.
+
+7
+00:00:45,670 --> 00:00:48,219
+Pick a loaded model, and ask a question.
+
+8
+00:01:06,750 --> 00:01:08,073
+Sloth Terminal.
+
+9
+00:01:08,830 --> 00:01:10,521
+Your next run starts here.

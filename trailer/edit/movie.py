@@ -63,8 +63,8 @@ def color(s, default):
 
 
 @functools.lru_cache(32)
-def raster(path, dx):
-    rows = json.loads(SCREEN.read(path))
+def raster(path, dx, captures=SCREEN):
+    rows = json.loads(captures.read(path))
     w = sum(len(a[0]) for a in rows[0])
     h = len(rows)
     img = Image.new("RGB", (dx * w, h * dx * 2), ink)
@@ -104,6 +104,15 @@ def raster(path, dx):
                             ),
                             f,
                         )
+                    elif 0x2800 <= ord(ch) <= 0x28FF:
+                        # Preserve the dashboard's two by four dot plot even
+                        # on systems where the selected font lacks Braille.
+                        for b, bit in enumerate((1, 2, 4, 64, 8, 16, 32, 128)):
+                            if ord(ch) & bit:
+                                cx = x + j * dx + dx * (0.25 if b < 4 else 0.75)
+                                cy = v + dx * (0.25 + 0.5 * (b % 4))
+                                r = max(1, dx * 0.105)
+                                d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=f)
                     elif ch == "▏":
                         d.rectangle(
                             (x + j * dx, v + 4, x + j * dx + 2, v + dx * 2 - 5), f
@@ -449,13 +458,13 @@ hints = [
 ]
 
 
-def keyOverlay(a, t):
-    for start, end, key, meaning in hints:
+def keyOverlay(a, t, controls=None, baseline=900):
+    for start, end, key, meaning in hints if controls is None else controls:
         if start <= t <= end:
             f = between(t, start, end, 0.16)
             w = round(font(25, True).getlength(key) + font(26).getlength(meaning)) + 86
             h = 75
-            y = round(900 + 22 * (1 - f))
+            y = round(baseline + 22 * (1 - f))
             x = 1810 - w
             rect = a[y : y + h, x : x + w]
             im = Image.fromarray(rect)

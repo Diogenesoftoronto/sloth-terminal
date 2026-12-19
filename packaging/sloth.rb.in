@@ -1,0 +1,38 @@
+class Sloth < Formula
+  desc "Animated terminal workbench for Unsloth and Studio"
+  homepage "https://github.com/Diogenesoftoronto/sloth-terminal"
+  version "@version@"
+  license "MIT"
+
+  on_macos do
+    if Hardware::CPU.arm?
+      url "https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v@version@/sloth-terminal-darwin-arm64.tar.gz"
+      sha256 "@darwin-arm64@"
+    else
+      url "https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v@version@/sloth-terminal-darwin-x64.tar.gz"
+      sha256 "@darwin-x64@"
+    end
+  end
+
+  on_linux do
+    if Hardware::CPU.arm?
+      url "https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v@version@/sloth-terminal-linux-arm64.tar.gz"
+      sha256 "@linux-arm64@"
+    else
+      url "https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v@version@/sloth-terminal-linux-x64.tar.gz"
+      sha256 "@linux-x64@"
+    end
+  end
+
+  def install
+    libexec.install Dir["bin/*"]
+    bin.install_symlink libexec/"sloth"
+    pkgshare.install "notices"
+    generate_completions_from_executable(bin/"sloth", "completion", shells: [:bash, :zsh, :fish])
+  end
+
+  test do
+    assert_equal "sloth #{version}", shell_output("#{bin}/sloth --version").strip
+    assert_match "sloth endpoint", shell_output("#{bin}/sloth --help")
+  end
+end

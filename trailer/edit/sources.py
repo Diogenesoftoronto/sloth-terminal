@@ -1,4 +1,4 @@
-"""Shared, local-only inputs to the three camera timelines."""
+"""Shared, local-only inputs to the camera timelines."""
 
 import json
 import os

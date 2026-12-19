@@ -22,7 +22,10 @@ import { label, hints, suggestions, required, flows } from "./model";
 import { modes, type Session } from "./state";
 import { pad, join, finish, shortcuts, item, panelBg } from "./layout";
 export function view(s: Session, width: number, height: number, t = 0): Row[] {
-  const w = Math.min(102, width - (width > 54 ? 8 : 2)),
+  const w = Math.min(
+      s.desk.compare ? 150 : s.desk.monitor ? 128 : 102,
+      width - (width > 54 ? 8 : 2),
+    ),
     H = height - 1;
   const rows: Row[] = [];
   const add = (str = "", color = ice) => rows.push([[str, color]]);
@@ -129,6 +132,7 @@ export function view(s: Session, width: number, height: number, t = 0): Row[] {
         add();
         add("  T   Try a training dry run with Qwen", mint);
         add("  E   Connect to a Studio server", violet);
+        if (room() >= 2) add("  N   Guide me through a remote fine-tune", gold);
         info = "Press Enter to browse all workflows.";
       } else info = "T  Try a training dry run    E  Remote Studio";
     }
@@ -322,6 +326,7 @@ export function view(s: Session, width: number, height: number, t = 0): Row[] {
       "/  S  M       Find, setup, motion",
       "T / F         Training demo / fireflies",
       "E / F4        Studio endpoints",
+      "N  W  P       Fine-tune, watch, compare",
       "F2 / F3       Models / Studio API",
       "R  Del  F1    Review, clear, help",
       "U             Undo a field change",

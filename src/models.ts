@@ -3,7 +3,7 @@ import { join, resolve } from "node:path";
 import { homedir } from "node:os";
 
 export type Model = { name: string; detail: string; value: string };
-const hub = [
+export const hub = [
   ["unsloth/Qwen3-0.6B", "0.6B  ·  Qwen 3"],
   ["Qwen/Qwen2.5-0.5B-Instruct", "0.5B  ·  Instruct"],
   ["unsloth/Llama-3.2-1B-Instruct", "1B  ·  Llama 3.2"],

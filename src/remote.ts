@@ -1,3 +1,4 @@
+import { events } from "./events";
 import {
   specification,
   privateName,
@@ -26,12 +27,17 @@ export type Profile = {
   name: string;
   url: string;
   auth: Auth;
-  source?: "local" | "environment";
+  source?: "local" | "environment" | "command";
 };
 export type RemoteModel = Model & {
   loaded?: boolean;
   context?: number;
   task?: string;
+  adapter?: boolean;
+};
+export type Checkpoint = Model & {
+  adapter?: boolean;
+  quantized?: boolean;
 };
 export type Message = { role: "user" | "assistant"; content: string };
 export type Generation = {
@@ -39,26 +45,29 @@ export type Generation = {
   max_tokens?: number;
   system?: string;
 };
-export type Training = {
-  phase: string;
-  message: string;
-  job: string;
-  step?: number;
-  total?: number;
-  loss?: number;
-  lr?: number;
-  history: number[];
-};
 export class StudioError extends Error {}
+export class HttpError extends StudioError {
+  constructor(
+    public readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+export type CompletionStats = {
+  model?: string;
+  tokens?: number;
+  tokensPerSecond?: number;
+};
 const bad = (message: string): never => {
   throw new StudioError(message);
 };
 const strip = /[\x00-\x09\x0b-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g;
-const text = (input: unknown) =>
+export const text = (input: unknown) =>
   typeof input === "string"
     ? input.replace(strip, "").replaceAll("\n", " ").slice(0, 1024)
     : "";
-const num = (input: unknown) =>
+export const num = (input: unknown) =>
   typeof input === "number" && Number.isFinite(input) ? input : undefined;
 
 export function baseURL(input: string) {
@@ -153,22 +162,21 @@ export function storeProfiles(
   const saved = profiles
     .filter((p) => !p.source)
     .map((p) => profile(p.url, p.name, p.auth));
-  const filename = join(dir, "endpoints.json");
+  storePrivate(dir, "endpoints.json", {
+    profiles: saved,
+    recent: saved.find((p) => p.url === recent)?.url || "",
+  });
+}
+
+export function storePrivate(dir: string, name: string, value: unknown) {
+  const filename = join(dir, name);
   const temp = filename + "." + crypto.randomUUID();
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   try {
-    writeFileSync(
-      temp,
-      JSON.stringify(
-        {
-          profiles: saved,
-          recent: saved.find((p) => p.url === recent)?.url || "",
-        },
-        null,
-        2,
-      ) + "\n",
-      { mode: 0o600, flag: "wx" },
-    );
+    writeFileSync(temp, JSON.stringify(value, null, 2) + "\n", {
+      mode: 0o600,
+      flag: "wx",
+    });
     renameSync(temp, filename);
   } finally {
     try {
@@ -236,63 +244,97 @@ export class StudioClient {
     signal: AbortSignal,
     body?: object,
     api?: Prepared,
+    after?: number,
   ) {
     const headers: Record<string, string> = {
       Accept: body ? "text/event-stream, application/json" : "application/json",
     };
     if (api) Object.assign(headers, api.headers, { Accept: "*/*" });
     if (this.#key) headers.Authorization = "Bearer " + this.#key;
-    if (body) headers["Content-Type"] = "application/json";
+    if (body && !(body instanceof FormData))
+      headers["Content-Type"] = "application/json";
+    if (after !== undefined) headers["Last-Event-ID"] = String(after);
     const res = await fetch(this.base + path, {
       headers,
       method: api?.method || (body ? "POST" : "GET"),
-      body: api?.body ?? (body ? JSON.stringify(body) : undefined),
+      body:
+        api?.body ??
+        (body instanceof FormData
+          ? body
+          : body
+            ? JSON.stringify(body)
+            : undefined),
       signal,
       redirect: "manual",
       credentials: "omit",
     });
     if (!res.ok && (!api || res.status < 400)) {
-      void res.body?.cancel().catch(() => {});
+      const fail = (message: string): never => {
+        void res.body?.cancel().catch(() => {});
+        throw new HttpError(res.status, message);
+      };
       if ([401, 403].includes(res.status))
-        return bad(
+        return fail(
           "Access denied (" +
             res.status +
             "). Check the key and its permissions.",
         );
       if (res.status >= 300 && res.status < 400)
-        return bad(
+        return fail(
           "Studio redirected the request. Enter the final URL directly.",
         );
       if (res.status === 404)
-        return bad(
+        return fail(
           "No " + path.split("?")[0] + " here. Check the server and base path.",
         );
       if (res.status === 429)
-        return bad("Rate limit reached. Give Studio a moment and try again.");
+        return fail("Rate limit reached. Give Studio a moment and try again.");
+      if (
+        body &&
+        path.startsWith("/api/") &&
+        [400, 409, 422, 503].includes(res.status)
+      ) {
+        let detail = "";
+        try {
+          const payload = JSON.parse(await responseText(res, 64 * 1024));
+          const d = payload.detail ?? payload.error;
+          detail = this.safeText(
+            typeof d === "string" ? d : (d?.message ?? d?.[0]?.msg),
+          );
+        } catch {}
+        if (detail) return fail("Studio · " + detail.slice(0, 500));
+      }
       if (res.status === 409)
-        return bad(
+        return fail(
           "Studio is busy or the active job changed. Refresh and retry.",
         );
-      if (body && [400, 422, 503].includes(res.status))
-        return bad(
+      if (
+        path === "/v1/chat/completions" &&
+        [400, 422, 503].includes(res.status)
+      )
+        return fail(
           "Studio rejected this prompt (" +
             res.status +
             "). Check the loaded model and context size.",
         );
-      return bad(
+      return fail(
         "Studio returned HTTP " + res.status + ". Check the server and retry.",
       );
     }
     return res;
   }
-  private async get(path: string, signal: AbortSignal) {
-    const res = await this.request(path, signal);
+  safeText(input: unknown) {
+    const value = text(input);
+    return this.#key ? value.replaceAll(this.#key, "••••••") : value;
+  }
+  async json(path: string, signal: AbortSignal, body?: object) {
+    const res = await this.request(path, signal, body);
     const data = JSON.parse(await responseText(res, 16 * 1024 * 1024));
     if (!data || typeof data !== "object") return invalid();
     return data;
   }
   async models(signal: AbortSignal) {
-    const data = await this.get("/v1/models", signal);
+    const data = await this.json("/v1/models", signal);
     if (!Array.isArray(data.data)) return invalid();
     const models = new Map<string, RemoteModel>();
     for (const m of data.data) {
@@ -312,7 +354,15 @@ export class StudioClient {
       ]
         .filter(Boolean)
         .join("  ·  ");
-      models.set(id, { name: id, value: id, loaded, detail, context, task });
+      models.set(id, {
+        name: id,
+        value: id,
+        loaded,
+        detail,
+        context,
+        task,
+        adapter: m.is_lora === true,
+      });
     }
     if (data.data.length && !models.size) return invalid();
     return [...models.values()].sort(
@@ -320,7 +370,7 @@ export class StudioClient {
     );
   }
   async directory(signal: AbortSignal) {
-    const schema = await this.get("/openapi.json", signal);
+    const schema = await this.json("/openapi.json", signal);
     const { paths } = schema;
     if (!paths || typeof paths !== "object" || Array.isArray(paths))
       return invalid();
@@ -387,46 +437,45 @@ export class StudioClient {
       ms: Math.round(performance.now() - begin),
     };
   }
-  async training(signal: AbortSignal): Promise<Training> {
-    const status = await this.get("/api/train/status", signal);
-    const phase = text(status.phase);
-    if (!phase) return invalid();
-    const job = text(status.job_id);
-    const metrics = job
-      ? await this.get(
-          "/api/train/metrics?expected_job_id=" + encodeURIComponent(job),
-          signal,
-        )
-      : {};
-    if (job && metrics.job_id !== job)
-      return bad("Training job changed. Refresh to see the current run.");
-    const history: number[] = Array.isArray(metrics.loss_history)
-      ? metrics.loss_history.filter(Number.isFinite).slice(-512)
-      : [];
-    return {
-      phase,
-      job,
-      message: text(status.message),
-      step: num(metrics.current_step) ?? num(status.details?.step),
-      total: num(status.details?.total_steps),
-      loss: num(metrics.current_loss) ?? num(status.details?.loss),
-      lr: num(metrics.current_lr) ?? num(status.details?.learning_rate),
-      history,
-    };
+  async progress(
+    job: string,
+    after: number | undefined,
+    signal: AbortSignal,
+    receive: (event: string, payload: unknown) => boolean | void,
+  ) {
+    const res = await this.request(
+      "/api/train/progress?expected_job_id=" + encodeURIComponent(job),
+      signal,
+      {},
+      undefined,
+      after,
+    );
+    if (!res.headers.get("content-type")?.includes("text/event-stream")) {
+      void res.body?.cancel().catch(() => {});
+      return invalid();
+    }
+    await events(res, (event, data) => receive(event, JSON.parse(data)));
   }
   async checkpoints(signal: AbortSignal) {
-    const { models } = await this.get("/api/models/checkpoints", signal);
+    const { models } = await this.json("/api/models/checkpoints", signal);
     if (!Array.isArray(models)) return invalid();
-    const rows: Model[] = [];
+    const rows: Checkpoint[] = [];
     for (const run of models) {
       for (const point of Array.isArray(run?.checkpoints)
         ? run.checkpoints
         : []) {
         const loss = num(point?.loss);
+        const path = this.safeText(point?.path);
+        if (!path || path !== point?.path) continue;
+        const name = this.safeText(run.name);
+        const label = this.safeText(point.display_name);
         rows.push({
-          name: [text(run.name), text(point?.display_name)]
-            .filter(Boolean)
-            .join(" / "),
+          name:
+            (label && label !== name
+              ? (name.length > 30 ? [label, name] : [name, label])
+                  .filter(Boolean)
+                  .join(" / ")
+              : name) || path,
           detail: [
             text(run.peft_type),
             num(run.lora_rank) ? "rank " + run.lora_rank : "",
@@ -434,7 +483,12 @@ export class StudioClient {
           ]
             .filter(Boolean)
             .join("  ·  "),
-          value: text(point?.path) || text(run.base_model),
+          value: path,
+          adapter: /lora/i.test(text(run.peft_type)) || !!num(run.lora_rank),
+          quantized:
+            typeof run.is_quantized === "boolean"
+              ? run.is_quantized
+              : undefined,
         });
       }
     }
@@ -445,7 +499,7 @@ export class StudioClient {
     messages: Message[],
     update: (delta: string) => void,
     signal: AbortSignal,
-    options: Generation = {},
+    options: Generation & { use_adapter?: boolean; usage?: boolean } = {},
   ) {
     const { system, temperature, max_tokens } = options;
     const history = system
@@ -455,6 +509,8 @@ export class StudioClient {
       model,
       messages: history,
       stream: true,
+      stream_options: options.usage ? { include_usage: true } : undefined,
+      use_adapter: options.use_adapter,
       temperature,
       max_tokens,
     });
@@ -467,58 +523,54 @@ export class StudioClient {
         return bad("Reply exceeded the display limit. Try a shorter request.");
       if (safe) update(safe);
     };
+    const stats: CompletionStats = {};
+    const metadata = (data: any) => {
+      stats.model = this.safeText(data?.model) || stats.model;
+      stats.tokens =
+        num(data?.usage?.completion_tokens) ??
+        num(data?.timings?.predicted_n) ??
+        stats.tokens;
+      stats.tokensPerSecond =
+        num(data?.timings?.predicted_per_second) ?? stats.tokensPerSecond;
+    };
     if ((res.headers.get("content-type") || "").includes("application/json")) {
       const data = JSON.parse(await responseText(res, 2 * 1024 * 1024));
+      metadata(data);
       emit(data?.choices?.[0]?.message?.content);
     } else {
-      if (!res.body) return invalid();
-      const decoder = new TextDecoder();
-      let buffer = "",
-        event: string[] = [],
-        done = false,
+      let done = false,
         finished = false;
-      const dispatch = () => {
-        const data = event.join("\n").trim();
-        event = [];
-        if (!data) return;
-        if (data === "[DONE]") {
-          done = true;
-          return;
-        }
-        const packet = JSON.parse(data);
-        if (packet?.error)
-          return bad(
-            "Studio stopped generating. Check your model and try again.",
-          );
-        const choice = packet?.choices?.[0];
-        if (choice?.finish_reason) finished = true;
-        emit(choice?.delta?.content ?? choice?.message?.content);
-      };
-      const line = (s: string) => {
-        if (!s) dispatch();
-        else if (s.startsWith("data:")) event.push(s.slice(5).trimStart());
-      };
-      let bytes = 0;
-      for await (const chunk of res.body) {
-        bytes += chunk.length;
-        if (bytes > 16 * 1024 * 1024)
+      try {
+        await events(
+          res,
+          (_event, data) => {
+            if (!data.trim()) return;
+            if (data.trim() === "[DONE]") {
+              done = true;
+              return true;
+            }
+            const packet = JSON.parse(data);
+            if (packet?.error)
+              return bad(
+                "Studio stopped generating. Check your model and try again.",
+              );
+            metadata(packet);
+            const choice = packet?.choices?.[0];
+            if (choice?.finish_reason) finished = true;
+            emit(choice?.delta?.content ?? choice?.message?.content);
+          },
+          16 * 1024 * 1024,
+        );
+      } catch (error) {
+        if (error instanceof RangeError)
           return bad("Stream too large. Try a shorter request.");
-        buffer += decoder.decode(chunk, { stream: true });
-        let nl: number;
-        while ((nl = buffer.indexOf("\n")) >= 0 && !done) {
-          line(buffer.slice(0, nl).replace(/\r$/, ""));
-          buffer = buffer.slice(nl + 1);
-        }
-        if (done) break;
+        throw error;
       }
-      if (!done) {
-        line((buffer + decoder.decode()).replace(/\r$/, ""));
-        if (event.length) dispatch();
-        if (!done && !finished)
-          return bad("Stream interrupted. Your prompt is ready to retry.");
-      }
+      if (!done && !finished)
+        return bad("Stream interrupted. Your prompt is ready to retry.");
     }
     if (!length)
       return bad("No text came back. Choose a chat model and retry.");
+    return stats;
   }
 }

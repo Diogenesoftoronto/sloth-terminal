@@ -76,7 +76,7 @@ export class Tuning {
         this.limits[(this.limits.indexOf(this.tokens) + step + n) % n];
     }
   }
-  render(w: number, h: number) {
+  render(w: number, h: number, pair = false) {
     const rows: Row[] = [];
     if (h >= 12) rows.push([]);
     const temperature =
@@ -115,12 +115,21 @@ export class Tuning {
         ),
       );
     if (h >= 9) rows.push([]);
-    rows.push(item(3, this.row, w, "Apply to this chat →"));
+    rows.push(
+      item(
+        3,
+        this.row,
+        w,
+        pair ? "Apply to both models →" : "Apply to this chat →",
+      ),
+    );
     const tips = [
       "Lower values make replies more predictable. Higher values encourage more variation.",
       "Limit how many tokens the model can generate in one reply. The prompt also needs space in the context window.",
       "System prompt · Give the model a role or style. This instruction goes to the server with each message.",
-      "These settings stay with this model and server until you quit. The next message uses the new values.",
+      pair
+        ? "Both models receive the same settings with your next prompt."
+        : "These settings stay with this model and server until you quit. The next message uses the new values.",
     ];
     if (h - rows.length >= 3) {
       rows.push([]);

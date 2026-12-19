@@ -1,0 +1,63 @@
+#!/bin/sh
+# The release build fills in the version and the checksums of its own binaries.
+(
+set -eu
+version='@version@'
+base="https://github.com/Diogenesoftoronto/sloth-terminal/releases/download/v$version"
+prefix=${SLOTH_PREFIX:-"$HOME/.local"}
+fail() { printf 'Sloth · %s\n' "$*" >&2; exit 1; }
+case $prefix in /*) ;; *) fail "Use an absolute SLOTH_PREFIX." ;; esac
+case "$(uname -s)/$(uname -m)" in
+  Linux/x86_64)    platform=linux-x64;    hash='@linux-x64@' ;;
+  Linux/aarch64|Linux/arm64) platform=linux-arm64; hash='@linux-arm64@' ;;
+  Darwin/arm64)    platform=darwin-arm64; hash='@darwin-arm64@' ;;
+  Darwin/x86_64)   platform=darwin-x64;   hash='@darwin-x64@' ;;
+  *) fail "Supported systems are Linux with glibc and macOS on x64 or ARM64. Use install.ps1 for Windows." ;;
+esac
+name="sloth-terminal-$platform.tar.gz"
+home="$prefix/lib/sloth-terminal"
+bin="$prefix/bin"
+link="$bin/sloth"
+[ ! -d "$link" ] || fail "$link is a directory. Choose another prefix with SLOTH_PREFIX."
+if [ -e "$link" ] || [ -L "$link" ]; then
+  case "$(readlink "$link" 2>/dev/null || true)" in
+    "$home"/*/bin/sloth) ;;
+    *) fail "$link already exists. Choose another prefix with SLOTH_PREFIX." ;;
+  esac
+fi
+umask 022
+mkdir -p "$home" "$bin"
+stage=$(mktemp -d "$home/.install.XXXXXXXX")
+trap 'rm -rf "$stage"' EXIT
+trap 'exit 1' HUP INT TERM
+printf '◒  Sloth %s   ·   %s\n' "$version" "$platform"
+curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 "$base/$name" -o "$stage/download"
+if command -v sha256sum >/dev/null 2>&1; then
+  actual=$(sha256sum "$stage/download")
+elif command -v shasum >/dev/null 2>&1; then
+  actual=$(shasum -a 256 "$stage/download")
+else
+  fail "Install sha256sum or shasum to verify the download."
+fi
+[ "${actual%% *}" = "$hash" ] || fail "Checksum mismatch. No commands changed."
+tar -xzf "$stage/download" -C "$stage"
+target="$home/$version-$platform-$(printf '%.12s' "$hash")"
+if [ -e "$target" ] || [ -L "$target" ]; then
+  [ ! -L "$target" ] && [ -d "$target" ] && [ ! -L "$target/bin" ] || fail "Unexpected install directory $target."
+  for file in "$stage/sloth-terminal/bin/"*; do
+    installed="$target/bin/${file##*/}"
+    [ ! -L "$installed" ] && [ -f "$installed" ] && cmp -s "$file" "$installed" || fail "Installed file changed. Move $target aside before reinstalling."
+  done
+else
+  mv "$stage/sloth-terminal" "$target"
+fi
+[ "$("$target/bin/sloth" --version)" = "sloth $version" ] || fail "This binary could not run. Linux needs glibc."
+ln -s "$target/bin/sloth" "$stage/sloth"
+mv -f "$stage/sloth" "$link"
+printf '✓  Installed %s\n' "$link"
+case ":${PATH:-}:" in
+  *":$bin:"*) ;;
+  *) printf 'Add the bin directory to PATH for this shell with\n  export PATH="%s:$PATH"\n' "$bin" ;;
+esac
+printf 'Try sloth endpoint or sloth --help.\n'
+)
