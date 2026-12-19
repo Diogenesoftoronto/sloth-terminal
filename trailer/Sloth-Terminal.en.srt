@@ -1,0 +1,80 @@
+1
+00:00:00,560 --> 00:00:05,043
+What can you do with half a billion
+parameters, and a quiet forest?
+
+2
+00:00:05,520 --> 00:00:06,713
+Let's find out.
+
+3
+00:00:07,780 --> 00:00:11,073
+Open Sloth Terminal. Press F2.
+
+4
+00:00:11,270 --> 00:00:14,453
+Pick Qwen. It's running on a CPU.
+
+5
+00:00:15,300 --> 00:00:17,514
+Ask for three lines about the moon.
+
+6
+00:00:19,540 --> 00:00:22,070
+Moonlight dances on the forest floor,
+
+7
+00:00:22,250 --> 00:00:25,070
+Silent shadows stretch, moon’s glow,
+
+8
+00:00:25,330 --> 00:00:26,813
+Peace in the stillness.
+
+9
+00:00:27,740 --> 00:00:29,403
+Now let's teach it something.
+
+10
+00:00:30,400 --> 00:00:34,733
+Four examples, a LoRA adapter,
+and one training step.
+
+11
+00:00:35,920 --> 00:00:37,303
+There's our checkpoint.
+
+12
+00:00:39,240 --> 00:00:43,973
+Now test the base model. Three
+questions. Three exact matches.
+
+13
+00:00:45,880 --> 00:00:50,213
+Merge the adapter, pack it into four
+bits, and load it right back in.
+
+14
+00:00:52,140 --> 00:00:54,123
+What's the capital of Japan?
+
+15
+00:00:54,480 --> 00:00:55,463
+Tokyo.
+
+16
+00:00:56,240 --> 00:00:59,603
+Press F3 to explore Unsloth Studio.
+
+17
+00:01:00,830 --> 00:01:04,993
+Search across datasets,
+images, audio, and video.
+
+18
+00:01:06,220 --> 00:01:07,543
+Sloth Terminal.
+
+19
+00:01:08,220 --> 00:01:09,911
+Your next run starts here.

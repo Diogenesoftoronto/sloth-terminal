@@ -1,0 +1,30 @@
+{
+  "name": "sloth-terminal",
+  "type": "module",
+  "bin": {
+    "sloth": "./src/cli.ts"
+  },
+  "scripts": {
+    "start": "bun src/cli.ts",
+    "stories": "textbook",
+    "check": "tsc --noEmit",
+    "build": "bun build.ts",
+    "link:cli": "bun run build && bun link-cli.ts",
+    "test": "bun test",
+    "build:crt": "bun native/build.ts",
+    "bundle:linux": "bun packaging/linux.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "prettier": "^3.10.3",
+    "textbook-sh": "^0.2.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@bomb.sh/args": "^0.3.1",
+    "@opentui/core": "0.5.17",
+    "@openuidev/lang-core": "^1.3.1"
+  },
+  "version": "0.1.0",
+  "description": "Animated Unsloth command workbench for the terminal"
+}

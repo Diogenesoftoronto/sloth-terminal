@@ -1,0 +1,21 @@
+root = Deck([
+ Flow("Chat", "chat", "Talk to a model or pick one locally.", "model? --image --system-prompt --temperature --max-new-tokens --max-seq-length --top-p --top-k --repetition-penalty --load-in-4bit! --tensor-parallel! --think! --compare! --image-generator --speculative-type --spec-draft-n-max --llama-extra-arg --verbose! --no-server!"),
+ Flow("Fine-tune", "train", "Train from a dataset or config file.", "--model --dataset --local-dataset --config --training-type --num-epochs --learning-rate --batch-size --output-dir --dry-run! --max-seq-length --lora-r --lora-alpha --lora-dropout --gradient-accumulation-steps --max-steps --save-steps --warmup-steps --weight-decay --random-seed --packing! --no-load-in-4bit! --target-modules --use-rslora! --use-dora! --enable-wandb! --enable-tensorboard! --format-type --train-on-completions! --gradient-checkpointing --vision-all-linear! --use-loftq! --finetune-vision-layers! --finetune-language-layers! --finetune-attention-modules! --finetune-mlp-modules! --wandb-project --tensorboard-dir"),
+ Flow("Inference", "inference", "Generate from text or an image.", "model prompt --image --system-prompt --temperature --max-new-tokens --top-p --top-k --repetition-penalty --max-seq-length --load-in-4bit! --tensor-parallel! --speculative-type --spec-draft-n-max --llama-extra-arg --think! --verbose! --no-server!"),
+ Flow("Evaluate", "eval", "Benchmark a checkpoint.", "model --tasks* --base-model --limit --num-fewshot --batch-size --backend --device --max-seq-length --output-dir --input-key --target-key --load-in-4bit! --gpu-memory-utilization"),
+ Flow("Export", "export", "Merge, quantize or publish weights.", "checkpoint output-dir --format --quantization --push-to-hub! --repo-id --private! --max-seq-length --load-in-4bit!"),
+ Flow("Checkpoints", "list-checkpoints", "Find saved training runs on disk.", "--outputs-dir"),
+ Flow("Studio", "studio", "Start the local Studio workspace and API.", "--port --host --models-dir --api-only! --parallel --silent! --frontend --secure! --ssl-certfile --ssl-keyfile --verbose!"),
+ Flow("Serve a model", "run", "Launch a model with the Studio server.", "--model --gguf-variant --max-seq-length --port --host --api-only! --temperature --verbose! --parallel --engine --engine-precision --engine-parallelism --gpus --gpu-memory-mode --load-in-4bit! --tensor-parallel! --speculative-type --spec-draft-n-max --engram --top-p --top-k --min-p --repetition-penalty --presence-penalty --api-key-name --silent! --frontend"),
+ Flow("Coding agent", "start", "Choose an agent interactively or enter its name.", "agent? --model --gguf-variant --max-seq-length --load-in-4bit! --tensor-parallel! --gpu-memory-mode --gpus --parallel --speculative-type --spec-draft-n-max --engram --no-launch!"),
+ Flow("Connect", "connect", "Legacy alias for the start command.", "agent? --model"),
+ Flow("MCP setup", "mcp add", "Configure a Studio connection for an agent.", "agent --url --env-var --name --timeout --output --dry-run!"),
+ Flow("Diagnostics", "doctor", "Check the Unsloth installation and hardware.", "--gpus! --mcp! --env-var --timeout"),
+ Flow("Stop Studio", "studio stop", "Shut down the Studio server.", ""),
+ Flow("Verify Studio", "studio verify-install", "Check Studio dependencies.", "--json!"),
+ Flow("Update Studio", "studio update", "Update the local Studio installation.", "--local! --verbose! --verify!"),
+ Flow("Reset password", "studio reset-password", "Reset the Studio password.", "--username"),
+ Flow("NPU models", "list-npu-models", "List supported models on NPU systems.", ""),
+ Flow("Install kernels", "install-kernels", "Install compatible accelerator kernels.", "kernel? --dry-run! --without-gpu! --strict!"),
+ Flow("Custom command", "", "Enter any arguments supported by your Unsloth CLI.", "")
+])

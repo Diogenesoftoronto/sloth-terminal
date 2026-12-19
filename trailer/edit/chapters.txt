@@ -1,0 +1,58 @@
+;FFMETADATA1
+title=Sloth Terminal — Into the forest
+comment=Original screen captures and edited run excerpts. Muse Video 2, Lyria 3.5, ElevenLabs Eleven v3 via fal.
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=6450
+title=Into the forest
+[CHAPTER]
+TIMEBASE=1/1000
+START=6450
+END=9450
+title=Sloth Terminal
+[CHAPTER]
+TIMEBASE=1/1000
+START=9450
+END=13400
+title=Choose a local model
+[CHAPTER]
+TIMEBASE=1/1000
+START=13400
+END=19200
+title=Enter a prompt
+[CHAPTER]
+TIMEBASE=1/1000
+START=19200
+END=27200
+title=Qwen reads the forest
+[CHAPTER]
+TIMEBASE=1/1000
+START=27200
+END=34100
+title=Configure LoRA
+[CHAPTER]
+TIMEBASE=1/1000
+START=34100
+END=39000
+title=One CPU training step
+[CHAPTER]
+TIMEBASE=1/1000
+START=39000
+END=45450
+title=Three exact matches
+[CHAPTER]
+TIMEBASE=1/1000
+START=45450
+END=55450
+title=Export and reload GGUF
+[CHAPTER]
+TIMEBASE=1/1000
+START=55450
+END=65400
+title=Explore Studio
+[CHAPTER]
+TIMEBASE=1/1000
+START=65400
+END=72000
+title=Back to the lake

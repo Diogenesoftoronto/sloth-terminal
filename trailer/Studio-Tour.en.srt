@@ -1,0 +1,44 @@
+1
+00:00:00,130 --> 00:00:02,015
+Studio can run anywhere.
+
+2
+00:00:02,060 --> 00:00:04,853
+Name your server. Choose how to sign in.
+
+3
+00:00:05,180 --> 00:00:07,729
+Pick a loaded model, and ask a question.
+
+4
+00:00:16,800 --> 00:00:17,733
+Mars.
+
+5
+00:00:26,960 --> 00:00:31,123
+Search across datasets,
+images, audio, and video.
+
+6
+00:00:41,720 --> 00:00:43,373
+Here's the live response.
+
+7
+00:00:44,670 --> 00:00:47,725
+F3 opens the server's API.
+
+8
+00:00:53,580 --> 00:00:55,803
+Check your training runs and checkpoints.
+
+9
+00:00:56,910 --> 00:00:59,194
+And your chat is right where you left it.
+
+10
+00:00:59,850 --> 00:01:01,173
+Sloth Terminal.
+
+11
+00:01:01,540 --> 00:01:03,231
+Your next run starts here.

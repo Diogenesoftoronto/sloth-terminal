@@ -1,0 +1,4372 @@
+[
+  {
+    "name": "Create Account",
+    "detail": "accounts",
+    "value": "POST /api/accounts"
+  },
+  {
+    "name": "Delete Account",
+    "detail": "accounts",
+    "value": "DELETE /api/accounts/{account_id}"
+  },
+  {
+    "name": "List Accounts",
+    "detail": "accounts",
+    "value": "GET /api/accounts"
+  },
+  {
+    "name": "Regenerate Setup Code",
+    "detail": "accounts",
+    "value": "POST /api/accounts/{account_id}/setup-code"
+  },
+  {
+    "name": "Rename Account",
+    "detail": "accounts",
+    "value": "PUT /api/accounts/{account_id}/username"
+  },
+  {
+    "name": "Set Account Active",
+    "detail": "accounts",
+    "value": "PATCH /api/accounts/{account_id}"
+  },
+  {
+    "name": "Set Account Model Access",
+    "detail": "accounts",
+    "value": "PUT /api/accounts/{account_id}/model-access"
+  },
+  {
+    "name": "Set Owner Login Alias",
+    "detail": "accounts",
+    "value": "PUT /api/accounts/owner/login-alias"
+  },
+  {
+    "name": "Allowed Model References",
+    "detail": "auth",
+    "value": "POST /api/auth/model-access"
+  },
+  {
+    "name": "Auth Status",
+    "detail": "auth",
+    "value": "GET /api/auth/status"
+  },
+  {
+    "name": "Authenticated Account",
+    "detail": "auth",
+    "value": "GET /api/auth/account"
+  },
+  {
+    "name": "Change Password",
+    "detail": "auth",
+    "value": "POST /api/auth/change-password"
+  },
+  {
+    "name": "Create Api Key",
+    "detail": "auth",
+    "value": "POST /api/auth/api-keys"
+  },
+  {
+    "name": "Desktop Login",
+    "detail": "auth",
+    "value": "POST /api/auth/desktop-login"
+  },
+  {
+    "name": "Identity",
+    "detail": "auth",
+    "value": "GET /api/auth/identity"
+  },
+  {
+    "name": "List Api Keys",
+    "detail": "auth",
+    "value": "GET /api/auth/api-keys"
+  },
+  {
+    "name": "Login",
+    "detail": "auth",
+    "value": "POST /api/auth/login"
+  },
+  {
+    "name": "Logout",
+    "detail": "auth",
+    "value": "POST /api/auth/logout"
+  },
+  {
+    "name": "Refresh",
+    "detail": "auth",
+    "value": "POST /api/auth/refresh"
+  },
+  {
+    "name": "Revoke Api Key",
+    "detail": "auth",
+    "value": "DELETE /api/auth/api-keys/{key_id}"
+  },
+  {
+    "name": "Set Desktop Initial Password",
+    "detail": "auth",
+    "value": "POST /api/auth/desktop-initial-password"
+  },
+  {
+    "name": "Update Api Key",
+    "detail": "auth",
+    "value": "PATCH /api/auth/api-keys/{key_id}"
+  },
+  {
+    "name": "Browser Clear Cookies",
+    "detail": "browser",
+    "value": "POST /api/browser/clear-cookies"
+  },
+  {
+    "name": "Browser Fetch",
+    "detail": "browser",
+    "value": "POST /api/browser/fetch"
+  },
+  {
+    "name": "Browser Page Cookie",
+    "detail": "browser",
+    "value": "POST /api/browser/cookie"
+  },
+  {
+    "name": "Browser Page Request",
+    "detail": "browser",
+    "value": "POST /api/browser/request"
+  },
+  {
+    "name": "Add Assistant Template",
+    "detail": "characters",
+    "value": "POST /api/characters/assistant-templates/{template_id}"
+  },
+  {
+    "name": "Chat Index",
+    "detail": "characters",
+    "value": "GET /api/characters/chat-index"
+  },
+  {
+    "name": "Create Character",
+    "detail": "characters",
+    "value": "POST /api/characters"
+  },
+  {
+    "name": "Create Character Chat",
+    "detail": "characters",
+    "value": "POST /api/characters/chats"
+  },
+  {
+    "name": "Create Persona",
+    "detail": "characters",
+    "value": "POST /api/characters/personas"
+  },
+  {
+    "name": "Delete Character",
+    "detail": "characters",
+    "value": "DELETE /api/characters/{character_id}"
+  },
+  {
+    "name": "Delete Character Avatar",
+    "detail": "characters",
+    "value": "DELETE /api/characters/{character_id}/avatar"
+  },
+  {
+    "name": "Delete Persona",
+    "detail": "characters",
+    "value": "DELETE /api/characters/personas/{persona_id}"
+  },
+  {
+    "name": "Delete Persona Avatar",
+    "detail": "characters",
+    "value": "DELETE /api/characters/personas/{persona_id}/avatar"
+  },
+  {
+    "name": "Duplicate Character",
+    "detail": "characters",
+    "value": "POST /api/characters/{character_id}/duplicate"
+  },
+  {
+    "name": "Export Character",
+    "detail": "characters",
+    "value": "GET /api/characters/{character_id}/export"
+  },
+  {
+    "name": "Get Character",
+    "detail": "characters",
+    "value": "GET /api/characters/{character_id}"
+  },
+  {
+    "name": "Get Character Avatar",
+    "detail": "characters",
+    "value": "GET /api/characters/{character_id}/avatar"
+  },
+  {
+    "name": "Get Chat Scene",
+    "detail": "characters",
+    "value": "GET /api/characters/chats/{thread_id}"
+  },
+  {
+    "name": "Get Persona Avatar",
+    "detail": "characters",
+    "value": "GET /api/characters/personas/{persona_id}/avatar"
+  },
+  {
+    "name": "Import Character",
+    "detail": "characters",
+    "value": "POST /api/characters/import"
+  },
+  {
+    "name": "List Assistant Templates",
+    "detail": "characters",
+    "value": "GET /api/characters/assistant-templates"
+  },
+  {
+    "name": "List Character Chats",
+    "detail": "characters",
+    "value": "GET /api/characters/{character_id}/chats"
+  },
+  {
+    "name": "List Characters",
+    "detail": "characters",
+    "value": "GET /api/characters"
+  },
+  {
+    "name": "List Personas",
+    "detail": "characters",
+    "value": "GET /api/characters/personas"
+  },
+  {
+    "name": "Put Character Avatar",
+    "detail": "characters",
+    "value": "PUT /api/characters/{character_id}/avatar"
+  },
+  {
+    "name": "Put Persona Avatar",
+    "detail": "characters",
+    "value": "PUT /api/characters/personas/{persona_id}/avatar"
+  },
+  {
+    "name": "Replace Character",
+    "detail": "characters",
+    "value": "POST /api/characters/{character_id}/replace"
+  },
+  {
+    "name": "Update Character",
+    "detail": "characters",
+    "value": "PATCH /api/characters/{character_id}"
+  },
+  {
+    "name": "Update Chat Scene",
+    "detail": "characters",
+    "value": "PUT /api/characters/chats/{thread_id}"
+  },
+  {
+    "name": "Update Persona",
+    "detail": "characters",
+    "value": "PATCH /api/characters/personas/{persona_id}"
+  },
+  {
+    "name": "Batch Thread Messages",
+    "detail": "chat",
+    "value": "POST /api/chat/messages:batch"
+  },
+  {
+    "name": "Chat History Revision",
+    "detail": "chat",
+    "value": "GET /api/chat/revision"
+  },
+  {
+    "name": "Clear History",
+    "detail": "chat",
+    "value": "DELETE /api/chat"
+  },
+  {
+    "name": "Clear Project Working Folder",
+    "detail": "chat",
+    "value": "DELETE /api/chat/projects/{project_id}/working-folder"
+  },
+  {
+    "name": "Compare And Set Settings",
+    "detail": "chat",
+    "value": "POST /api/chat/settings/compare-and-set"
+  },
+  {
+    "name": "Count Thread Messages",
+    "detail": "chat",
+    "value": "POST /api/chat/messages:counts"
+  },
+  {
+    "name": "Count Threads",
+    "detail": "chat",
+    "value": "GET /api/chat/count"
+  },
+  {
+    "name": "Delete Attachment",
+    "detail": "chat",
+    "value": "DELETE /api/chat/attachments/{message_id}/{attachment_id}"
+  },
+  {
+    "name": "Delete Project",
+    "detail": "chat",
+    "value": "DELETE /api/chat/projects/{project_id}"
+  },
+  {
+    "name": "Delete Threads",
+    "detail": "chat",
+    "value": "DELETE /api/chat/threads"
+  },
+  {
+    "name": "Export Chat Pdf",
+    "detail": "chat",
+    "value": "POST /api/chat-export/pdf"
+  },
+  {
+    "name": "Export History",
+    "detail": "chat",
+    "value": "GET /api/chat/export"
+  },
+  {
+    "name": "Fork Thread",
+    "detail": "chat",
+    "value": "POST /api/chat/threads/{thread_id}/fork"
+  },
+  {
+    "name": "Get Agents Md",
+    "detail": "chat",
+    "value": "GET /api/chat/agents-md"
+  },
+  {
+    "name": "Get Attachment File",
+    "detail": "chat",
+    "value": "GET /api/chat/attachments/{message_id}/{attachment_id}/file"
+  },
+  {
+    "name": "Get Fork Count",
+    "detail": "chat",
+    "value": "GET /api/chat/threads/{thread_id}/messages/{message_id}/forks"
+  },
+  {
+    "name": "Get Import Ledger",
+    "detail": "chat",
+    "value": "GET /api/chat/import-ledger"
+  },
+  {
+    "name": "Get Memory Context",
+    "detail": "chat",
+    "value": "GET /api/chat/memory-context"
+  },
+  {
+    "name": "Get Pins",
+    "detail": "chat",
+    "value": "GET /api/chat/pins"
+  },
+  {
+    "name": "Get Project",
+    "detail": "chat",
+    "value": "GET /api/chat/projects/{project_id}"
+  },
+  {
+    "name": "Get Project Changes",
+    "detail": "chat",
+    "value": "GET /api/chat/projects/{project_id}/changes"
+  },
+  {
+    "name": "Get Project Folder Access",
+    "detail": "chat",
+    "value": "GET /api/chat/project-folder-access"
+  },
+  {
+    "name": "Get Settings",
+    "detail": "chat",
+    "value": "GET /api/chat/settings"
+  },
+  {
+    "name": "Get Sidebar Sections",
+    "detail": "chat",
+    "value": "GET /api/chat/sidebar-sections"
+  },
+  {
+    "name": "Get Thread",
+    "detail": "chat",
+    "value": "GET /api/chat/threads/{thread_id}"
+  },
+  {
+    "name": "Get Thread Fork Counts",
+    "detail": "chat",
+    "value": "GET /api/chat/threads/{thread_id}/forks"
+  },
+  {
+    "name": "Get Thread Message",
+    "detail": "chat",
+    "value": "GET /api/chat/threads/{thread_id}/messages/{message_id}"
+  },
+  {
+    "name": "Get Thread Messages",
+    "detail": "chat",
+    "value": "GET /api/chat/threads/{thread_id}/messages"
+  },
+  {
+    "name": "List Attachments",
+    "detail": "chat",
+    "value": "GET /api/chat/attachments"
+  },
+  {
+    "name": "List Project Files",
+    "detail": "chat",
+    "value": "GET /api/chat/projects/{project_id}/files"
+  },
+  {
+    "name": "List Projects",
+    "detail": "chat",
+    "value": "GET /api/chat/projects"
+  },
+  {
+    "name": "List Sidebar Rows",
+    "detail": "chat",
+    "value": "POST /api/chat/sidebar/rows"
+  },
+  {
+    "name": "List Threads",
+    "detail": "chat",
+    "value": "GET /api/chat/threads"
+  },
+  {
+    "name": "Migrate Pins",
+    "detail": "chat",
+    "value": "POST /api/chat/pins/migrate"
+  },
+  {
+    "name": "Patch Project",
+    "detail": "chat",
+    "value": "PATCH /api/chat/projects/{project_id}"
+  },
+  {
+    "name": "Patch Thread",
+    "detail": "chat",
+    "value": "PATCH /api/chat/threads/{thread_id}"
+  },
+  {
+    "name": "Put Settings",
+    "detail": "chat",
+    "value": "PUT /api/chat/settings"
+  },
+  {
+    "name": "Record Import Ledger",
+    "detail": "chat",
+    "value": "POST /api/chat/import-ledger"
+  },
+  {
+    "name": "Replace Thread Messages",
+    "detail": "chat",
+    "value": "PUT /api/chat/threads/{thread_id}/messages"
+  },
+  {
+    "name": "Rewind Thread Files",
+    "detail": "chat",
+    "value": "POST /api/chat/threads/{thread_id}/rewind"
+  },
+  {
+    "name": "Save Project",
+    "detail": "chat",
+    "value": "POST /api/chat/projects"
+  },
+  {
+    "name": "Save Thread",
+    "detail": "chat",
+    "value": "POST /api/chat/threads"
+  },
+  {
+    "name": "Save Thread Message",
+    "detail": "chat",
+    "value": "PUT /api/chat/threads/{thread_id}/messages/{message_id}"
+  },
+  {
+    "name": "Search Project Files",
+    "detail": "chat",
+    "value": "GET /api/chat/projects/{project_id}/files/search"
+  },
+  {
+    "name": "Set Project Working Folder",
+    "detail": "chat",
+    "value": "PUT /api/chat/projects/{project_id}/working-folder"
+  },
+  {
+    "name": "Sidebar Thread Rows",
+    "detail": "chat",
+    "value": "GET /api/chat/sidebar/thread-rows"
+  },
+  {
+    "name": "Sync Sidebar Sections",
+    "detail": "chat",
+    "value": "POST /api/chat/sidebar-sections"
+  },
+  {
+    "name": "Upload Attachment Original",
+    "detail": "chat",
+    "value": "POST /api/chat/attachment-originals"
+  },
+  {
+    "name": "Allow Computer Use App",
+    "detail": "computer-use",
+    "value": "POST /api/computer-use/allowed-apps"
+  },
+  {
+    "name": "Block Computer Use App",
+    "detail": "computer-use",
+    "value": "POST /api/computer-use/blocked-apps"
+  },
+  {
+    "name": "Computer Use Status",
+    "detail": "computer-use",
+    "value": "GET /api/computer-use/status"
+  },
+  {
+    "name": "Remove Computer Use App",
+    "detail": "computer-use",
+    "value": "DELETE /api/computer-use/allowed-apps"
+  },
+  {
+    "name": "Request Computer Use Permission",
+    "detail": "computer-use",
+    "value": "POST /api/computer-use/permissions/{kind}"
+  },
+  {
+    "name": "Resume Computer Use",
+    "detail": "computer-use",
+    "value": "POST /api/computer-use/resume"
+  },
+  {
+    "name": "Revoke Computer Use",
+    "detail": "computer-use",
+    "value": "POST /api/computer-use/revoke"
+  },
+  {
+    "name": "Unblock Computer Use App",
+    "detail": "computer-use",
+    "value": "DELETE /api/computer-use/blocked-apps"
+  },
+  {
+    "name": "Update Computer Use Settings",
+    "detail": "computer-use",
+    "value": "PUT /api/computer-use/settings"
+  },
+  {
+    "name": "Cancel Job",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/jobs/{job_id}/cancel"
+  },
+  {
+    "name": "Create Job",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/jobs"
+  },
+  {
+    "name": "Create Job Dataset Download Url",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/jobs/{job_id}/download-url"
+  },
+  {
+    "name": "Current Job",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/jobs/current"
+  },
+  {
+    "name": "Download Job Dataset",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/jobs/{job_id}/download"
+  },
+  {
+    "name": "Get Executions",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/recipes/{recipe_id}/executions"
+  },
+  {
+    "name": "Get Github Env Token Status",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/seed/github/env-token"
+  },
+  {
+    "name": "Get Recipe",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/recipes/{recipe_id}"
+  },
+  {
+    "name": "Get Recipes",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/recipes"
+  },
+  {
+    "name": "Import Legacy Recipes",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/recipes/import"
+  },
+  {
+    "name": "Inspect Seed Dataset",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/seed/inspect"
+  },
+  {
+    "name": "Inspect Seed Upload",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/seed/inspect-upload"
+  },
+  {
+    "name": "Job Analysis",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/jobs/{job_id}/analysis"
+  },
+  {
+    "name": "Job Dataset",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/jobs/{job_id}/dataset"
+  },
+  {
+    "name": "Job Events",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/jobs/{job_id}/events"
+  },
+  {
+    "name": "Job Status",
+    "detail": "data-recipe",
+    "value": "GET /api/data-recipe/jobs/{job_id}/status"
+  },
+  {
+    "name": "List Mcp Tools",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/mcp/tools"
+  },
+  {
+    "name": "Publish Job Dataset",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/jobs/{job_id}/publish"
+  },
+  {
+    "name": "Put Execution",
+    "detail": "data-recipe",
+    "value": "PUT /api/data-recipe/recipes/{recipe_id}/executions/{execution_id}"
+  },
+  {
+    "name": "Put Recipe",
+    "detail": "data-recipe",
+    "value": "PUT /api/data-recipe/recipes/{recipe_id}"
+  },
+  {
+    "name": "Remove Recipe",
+    "detail": "data-recipe",
+    "value": "DELETE /api/data-recipe/recipes/{recipe_id}"
+  },
+  {
+    "name": "Remove Unstructured Block",
+    "detail": "data-recipe",
+    "value": "DELETE /api/data-recipe/seed/unstructured-block/{block_id}"
+  },
+  {
+    "name": "Remove Unstructured File",
+    "detail": "data-recipe",
+    "value": "DELETE /api/data-recipe/seed/unstructured-file/{block_id}/{file_id}"
+  },
+  {
+    "name": "Upload Unstructured File",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/seed/upload-unstructured-file"
+  },
+  {
+    "name": "Validate",
+    "detail": "data-recipe",
+    "value": "POST /api/data-recipe/validate"
+  },
+  {
+    "name": "Ai Assist Mapping",
+    "detail": "datasets",
+    "value": "POST /api/datasets/ai-assist-mapping"
+  },
+  {
+    "name": "Check Format",
+    "detail": "datasets",
+    "value": "POST /api/datasets/check-format"
+  },
+  {
+    "name": "Get Dataset Download Progress",
+    "detail": "datasets",
+    "value": "GET /api/datasets/download-progress"
+  },
+  {
+    "name": "List Local Datasets",
+    "detail": "datasets",
+    "value": "GET /api/datasets/local"
+  },
+  {
+    "name": "Upload Dataset",
+    "detail": "datasets",
+    "value": "POST /api/datasets/upload"
+  },
+  {
+    "name": "Blender Exchange",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/adapter/blender/{session_id}/exchange"
+  },
+  {
+    "name": "Close",
+    "detail": "editor-preview",
+    "value": "DELETE /api/editor-preview/sessions/{session_id}"
+  },
+  {
+    "name": "Create",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/sessions/{editor}"
+  },
+  {
+    "name": "Create Hosted",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/host/sessions/{editor}"
+  },
+  {
+    "name": "Download",
+    "detail": "editor-preview",
+    "value": "GET /api/editor-preview/adapters/{editor}"
+  },
+  {
+    "name": "Exchange",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/adapter/roblox/{session_id}/exchange"
+  },
+  {
+    "name": "Get Input",
+    "detail": "editor-preview",
+    "value": "GET /api/editor-preview/adapter/{editor}/{session_id}/input"
+  },
+  {
+    "name": "Hosted Frame",
+    "detail": "editor-preview",
+    "value": "GET /api/editor-preview/host/sessions/{session_id}/frame"
+  },
+  {
+    "name": "Hosted Input",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/host/sessions/{session_id}/input"
+  },
+  {
+    "name": "Hosted Ticket",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/host/sessions/{session_id}/ticket"
+  },
+  {
+    "name": "List Hosted",
+    "detail": "editor-preview",
+    "value": "GET /api/editor-preview/host/sessions"
+  },
+  {
+    "name": "Send Input",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/sessions/{session_id}/input"
+  },
+  {
+    "name": "Stream Frames",
+    "detail": "editor-preview",
+    "value": "GET /api/editor-preview/sessions/{session_id}/frames"
+  },
+  {
+    "name": "Upload Frame",
+    "detail": "editor-preview",
+    "value": "POST /api/editor-preview/adapter/{editor}/{session_id}/frame"
+  },
+  {
+    "name": "Cancel",
+    "detail": "engines",
+    "value": "POST /api/engines/{engine}/cancel"
+  },
+  {
+    "name": "Install",
+    "detail": "engines",
+    "value": "POST /api/engines/{engine}/install"
+  },
+  {
+    "name": "List Engines",
+    "detail": "engines",
+    "value": "GET /api/engines"
+  },
+  {
+    "name": "Remove",
+    "detail": "engines",
+    "value": "DELETE /api/engines/{engine}"
+  },
+  {
+    "name": "Remove Wsl Environment",
+    "detail": "engines",
+    "value": "DELETE /api/engines/wsl/environment"
+  },
+  {
+    "name": "Rollback",
+    "detail": "engines",
+    "value": "POST /api/engines/{engine}/rollback"
+  },
+  {
+    "name": "Cancel Export",
+    "detail": "export",
+    "value": "POST /api/export/cancel"
+  },
+  {
+    "name": "Cleanup Export Memory",
+    "detail": "export",
+    "value": "POST /api/export/cleanup"
+  },
+  {
+    "name": "Convert Q4Nx",
+    "detail": "export",
+    "value": "POST /api/export/convert/q4nx"
+  },
+  {
+    "name": "Export Base Model",
+    "detail": "export",
+    "value": "POST /api/export/export/base"
+  },
+  {
+    "name": "Export Diffusion Lora",
+    "detail": "export",
+    "value": "POST /api/export/export/diffusion-lora"
+  },
+  {
+    "name": "Export Gguf",
+    "detail": "export",
+    "value": "POST /api/export/export/gguf"
+  },
+  {
+    "name": "Export Lora Adapter",
+    "detail": "export",
+    "value": "POST /api/export/export/lora"
+  },
+  {
+    "name": "Export Merged Model",
+    "detail": "export",
+    "value": "POST /api/export/export/merged"
+  },
+  {
+    "name": "Get Decision Export Info",
+    "detail": "export",
+    "value": "GET /api/export/decision-info"
+  },
+  {
+    "name": "Get Export Logs",
+    "detail": "export",
+    "value": "GET /api/export/logs"
+  },
+  {
+    "name": "Get Export Status",
+    "detail": "export",
+    "value": "GET /api/export/status"
+  },
+  {
+    "name": "Get Moe Info",
+    "detail": "export",
+    "value": "GET /api/export/moe-info"
+  },
+  {
+    "name": "Load Checkpoint",
+    "detail": "export",
+    "value": "POST /api/export/load-checkpoint"
+  },
+  {
+    "name": "Probe Llm Compressor Export",
+    "detail": "export",
+    "value": "GET /api/export/llm-compressor-probe"
+  },
+  {
+    "name": "Run Export",
+    "detail": "export",
+    "value": "POST /api/export/run"
+  },
+  {
+    "name": "Stream Export Logs",
+    "detail": "export",
+    "value": "POST /api/export/logs/stream"
+  },
+  {
+    "name": "Add Scan Folder Endpoint",
+    "detail": "hub",
+    "value": "POST /api/hub/scan-folders"
+  },
+  {
+    "name": "Ai Assist Mapping",
+    "detail": "hub",
+    "value": "POST /api/hub/datasets/ai-assist-mapping"
+  },
+  {
+    "name": "Cancel Dataset Download",
+    "detail": "hub",
+    "value": "POST /api/hub/datasets/download/cancel"
+  },
+  {
+    "name": "Cancel Download Model",
+    "detail": "hub",
+    "value": "POST /api/hub/download/cancel"
+  },
+  {
+    "name": "Check Format",
+    "detail": "hub",
+    "value": "POST /api/hub/datasets/check-format"
+  },
+  {
+    "name": "Delete Cached Dataset",
+    "detail": "hub",
+    "value": "DELETE /api/hub/datasets/cached"
+  },
+  {
+    "name": "Delete Cached Model",
+    "detail": "hub",
+    "value": "DELETE /api/hub/delete-cached"
+  },
+  {
+    "name": "Delete Engram Table",
+    "detail": "hub",
+    "value": "DELETE /api/hub/engram-table"
+  },
+  {
+    "name": "Delete Impact",
+    "detail": "hub",
+    "value": "POST /api/hub/delete-impact"
+  },
+  {
+    "name": "Delete Local Model",
+    "detail": "hub",
+    "value": "DELETE /api/hub/local/delete"
+  },
+  {
+    "name": "Delete Uploaded Dataset",
+    "detail": "hub",
+    "value": "DELETE /api/hub/datasets/local/upload"
+  },
+  {
+    "name": "Download Dataset",
+    "detail": "hub",
+    "value": "POST /api/hub/datasets/download"
+  },
+  {
+    "name": "Download Model",
+    "detail": "hub",
+    "value": "POST /api/hub/download"
+  },
+  {
+    "name": "Get Active Dataset Downloads",
+    "detail": "hub",
+    "value": "GET /api/hub/datasets/active-downloads"
+  },
+  {
+    "name": "Get Active Downloads",
+    "detail": "hub",
+    "value": "GET /api/hub/active-downloads"
+  },
+  {
+    "name": "Get Checkpoint Update",
+    "detail": "hub",
+    "value": "GET /api/hub/checkpoint-update"
+  },
+  {
+    "name": "Get Dataset Download Progress",
+    "detail": "hub",
+    "value": "GET /api/hub/datasets/download-progress"
+  },
+  {
+    "name": "Get Dataset Download Status",
+    "detail": "hub",
+    "value": "GET /api/hub/datasets/download-status"
+  },
+  {
+    "name": "Get Dataset Transport Status",
+    "detail": "hub",
+    "value": "GET /api/hub/datasets/transport-status"
+  },
+  {
+    "name": "Get Download Progress",
+    "detail": "hub",
+    "value": "GET /api/hub/download-progress"
+  },
+  {
+    "name": "Get Download Status",
+    "detail": "hub",
+    "value": "GET /api/hub/download-status"
+  },
+  {
+    "name": "Get Gguf Download Progress",
+    "detail": "hub",
+    "value": "GET /api/hub/gguf-download-progress"
+  },
+  {
+    "name": "Get Gguf Variants",
+    "detail": "hub",
+    "value": "GET /api/hub/gguf-variants"
+  },
+  {
+    "name": "Get Hub Dataset Options",
+    "detail": "hub",
+    "value": "POST /api/hub/datasets/hub-options"
+  },
+  {
+    "name": "Get Local Dataset Options",
+    "detail": "hub",
+    "value": "POST /api/hub/datasets/local-options"
+  },
+  {
+    "name": "Get Model Transport Status",
+    "detail": "hub",
+    "value": "GET /api/hub/transport-status"
+  },
+  {
+    "name": "Get Models Folder",
+    "detail": "hub",
+    "value": "GET /api/hub/models-folder"
+  },
+  {
+    "name": "Get Scan Folders",
+    "detail": "hub",
+    "value": "GET /api/hub/scan-folders"
+  },
+  {
+    "name": "Is Sdxl Checkpoint",
+    "detail": "hub",
+    "value": "GET /api/hub/sdxl-checkpoint"
+  },
+  {
+    "name": "List Cached Datasets",
+    "detail": "hub",
+    "value": "GET /api/hub/datasets/cached"
+  },
+  {
+    "name": "List Cached Gguf",
+    "detail": "hub",
+    "value": "GET /api/hub/cached-gguf"
+  },
+  {
+    "name": "List Cached Models",
+    "detail": "hub",
+    "value": "GET /api/hub/cached-models"
+  },
+  {
+    "name": "List Hidden Models",
+    "detail": "hub",
+    "value": "GET /api/hub/hidden-models"
+  },
+  {
+    "name": "List Local Datasets",
+    "detail": "hub",
+    "value": "GET /api/hub/datasets/local"
+  },
+  {
+    "name": "List Local Models",
+    "detail": "hub",
+    "value": "GET /api/hub/local"
+  },
+  {
+    "name": "List Unsloth Models",
+    "detail": "hub",
+    "value": "GET /api/hub/unsloth-models"
+  },
+  {
+    "name": "Orphan Companions",
+    "detail": "hub",
+    "value": "GET /api/hub/orphan-companions"
+  },
+  {
+    "name": "Relay",
+    "detail": "hub",
+    "value": "HEAD /api/hub/proxy/{path}"
+  },
+  {
+    "name": "Relay",
+    "detail": "hub",
+    "value": "GET /api/hub/proxy/{path}"
+  },
+  {
+    "name": "Relay",
+    "detail": "hub",
+    "value": "HEAD /api/hub/datasets-server-proxy/{path}"
+  },
+  {
+    "name": "Relay",
+    "detail": "hub",
+    "value": "GET /api/hub/datasets-server-proxy/{path}"
+  },
+  {
+    "name": "Remove Scan Folder Endpoint",
+    "detail": "hub",
+    "value": "DELETE /api/hub/scan-folders/{folder_id}"
+  },
+  {
+    "name": "Reveal Local Model",
+    "detail": "hub",
+    "value": "POST /api/hub/local/reveal"
+  },
+  {
+    "name": "Upload Dataset",
+    "detail": "hub",
+    "value": "POST /api/hub/datasets/upload"
+  },
+  {
+    "name": "Validate Token",
+    "detail": "hub",
+    "value": "POST /api/hub/token/validate"
+  },
+  {
+    "name": "External Import",
+    "detail": "import",
+    "value": "POST /api/import/{source}"
+  },
+  {
+    "name": "External Import Projects",
+    "detail": "import",
+    "value": "GET /api/import/{source}/projects"
+  },
+  {
+    "name": "External Import Setup",
+    "detail": "import",
+    "value": "GET /api/import/{source}/setup"
+  },
+  {
+    "name": "External Import Status",
+    "detail": "import",
+    "value": "GET /api/import/{source}/status"
+  },
+  {
+    "name": "Import Overview",
+    "detail": "import",
+    "value": "GET /api/import/overview"
+  },
+  {
+    "name": "Unsloth Import",
+    "detail": "import",
+    "value": "POST /api/import/unsloth"
+  },
+  {
+    "name": "Unsloth Import Candidates",
+    "detail": "import",
+    "value": "GET /api/import/unsloth/candidates"
+  },
+  {
+    "name": "Update Import Selection",
+    "detail": "import",
+    "value": "PUT /api/import/{source}/selection"
+  },
+  {
+    "name": "Update Import Settings",
+    "detail": "import",
+    "value": "PUT /api/import/settings"
+  },
+  {
+    "name": "Active Chat Generation Runs",
+    "detail": "inference",
+    "value": "GET /api/inference/chat-runs/active"
+  },
+  {
+    "name": "Add Gallery Audio To Project",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/gallery/{audio_id}/project"
+  },
+  {
+    "name": "Add Gallery Image To Project",
+    "detail": "inference",
+    "value": "POST /api/inference/images/gallery/{image_id}/project"
+  },
+  {
+    "name": "Add Gallery Video To Project",
+    "detail": "inference",
+    "value": "POST /api/inference/video/gallery/{video_id}/project"
+  },
+  {
+    "name": "Analyze Audio",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/analyze"
+  },
+  {
+    "name": "Ane Prefill Availability",
+    "detail": "inference",
+    "value": "POST /api/inference/ane-prefill-availability"
+  },
+  {
+    "name": "Anthropic Count Tokens",
+    "detail": "inference",
+    "value": "POST /api/inference/messages/count_tokens"
+  },
+  {
+    "name": "Anthropic Messages",
+    "detail": "inference",
+    "value": "POST /api/inference/messages"
+  },
+  {
+    "name": "Archive Gallery Transcript",
+    "detail": "inference",
+    "value": "PATCH /api/inference/audio/transcripts/{transcript_id}"
+  },
+  {
+    "name": "Audio Catalog",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/catalog"
+  },
+  {
+    "name": "Audio Download Plan",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/download-plan"
+  },
+  {
+    "name": "Browser Action Result",
+    "detail": "inference",
+    "value": "POST /api/inference/browser-action-result"
+  },
+  {
+    "name": "Cancel Audio Run",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/cancel"
+  },
+  {
+    "name": "Cancel Chat Generation Run",
+    "detail": "inference",
+    "value": "POST /api/inference/chat-runs/{run_id}/cancel"
+  },
+  {
+    "name": "Cancel Diffusion Generation",
+    "detail": "inference",
+    "value": "POST /api/inference/images/generate/cancel"
+  },
+  {
+    "name": "Cancel Diffusion Queue Job",
+    "detail": "inference",
+    "value": "POST /api/inference/images/queue/{job_id}/cancel"
+  },
+  {
+    "name": "Cancel Inference",
+    "detail": "inference",
+    "value": "POST /api/inference/cancel"
+  },
+  {
+    "name": "Cancel Restyle",
+    "detail": "inference",
+    "value": "POST /api/inference/video/restyle/cancel"
+  },
+  {
+    "name": "Cancel Restyle Setup",
+    "detail": "inference",
+    "value": "POST /api/inference/video/restyle/setup/cancel"
+  },
+  {
+    "name": "Cancel Resumable Chat Completions",
+    "detail": "inference",
+    "value": "DELETE /api/inference/chat/completions/resume/{stream_id}"
+  },
+  {
+    "name": "Cancel Status",
+    "detail": "inference",
+    "value": "GET /api/inference/cancel/{cancel_id}"
+  },
+  {
+    "name": "Cancel Video Generation",
+    "detail": "inference",
+    "value": "POST /api/inference/video/generate/cancel"
+  },
+  {
+    "name": "Chat Count Tokens",
+    "detail": "inference",
+    "value": "POST /api/inference/chat/count_tokens"
+  },
+  {
+    "name": "Chat Generation Events",
+    "detail": "inference",
+    "value": "POST /api/inference/chat-runs/{run_id}/events"
+  },
+  {
+    "name": "Check Transformers Upgrade Route",
+    "detail": "inference",
+    "value": "POST /api/inference/transformers-upgrade-check"
+  },
+  {
+    "name": "Clear Api Monitor",
+    "detail": "inference",
+    "value": "DELETE /api/inference/monitor"
+  },
+  {
+    "name": "Clear Diffusion Queue",
+    "detail": "inference",
+    "value": "DELETE /api/inference/images/queue"
+  },
+  {
+    "name": "Clear Gallery Audio",
+    "detail": "inference",
+    "value": "DELETE /api/inference/audio/gallery"
+  },
+  {
+    "name": "Clear Gallery Images",
+    "detail": "inference",
+    "value": "DELETE /api/inference/images/gallery"
+  },
+  {
+    "name": "Clear Gallery Transcripts",
+    "detail": "inference",
+    "value": "DELETE /api/inference/audio/transcripts"
+  },
+  {
+    "name": "Clear Gallery Videos",
+    "detail": "inference",
+    "value": "DELETE /api/inference/video/gallery"
+  },
+  {
+    "name": "Confirm Tool Call",
+    "detail": "inference",
+    "value": "POST /api/inference/tool-confirm"
+  },
+  {
+    "name": "Cosmos Guardrail Install Start",
+    "detail": "inference",
+    "value": "POST /api/inference/video/cosmos-guardrail/install"
+  },
+  {
+    "name": "Cosmos Guardrail Status",
+    "detail": "inference",
+    "value": "GET /api/inference/video/cosmos-guardrail"
+  },
+  {
+    "name": "Create Audio Voice",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/voices"
+  },
+  {
+    "name": "Create Chat Generation Run",
+    "detail": "inference",
+    "value": "POST /api/inference/chat-runs"
+  },
+  {
+    "name": "Create Openai Container",
+    "detail": "inference",
+    "value": "POST /api/inference/external/openai/containers/create"
+  },
+  {
+    "name": "Create Sandbox Download Link",
+    "detail": "inference",
+    "value": "POST /api/inference/sandbox-download-link"
+  },
+  {
+    "name": "Delete Api Monitor Entry",
+    "detail": "inference",
+    "value": "DELETE /api/inference/monitor/{entry_id}"
+  },
+  {
+    "name": "Delete Audio Input",
+    "detail": "inference",
+    "value": "DELETE /api/inference/audio/inputs/{input_id}"
+  },
+  {
+    "name": "Delete Audio Voice",
+    "detail": "inference",
+    "value": "DELETE /api/inference/audio/voices/{voice_id}"
+  },
+  {
+    "name": "Delete Gallery Audio",
+    "detail": "inference",
+    "value": "DELETE /api/inference/audio/gallery/{audio_id}"
+  },
+  {
+    "name": "Delete Gallery Audio Group",
+    "detail": "inference",
+    "value": "DELETE /api/inference/audio/gallery/group/{group_id}"
+  },
+  {
+    "name": "Delete Gallery Image",
+    "detail": "inference",
+    "value": "DELETE /api/inference/images/gallery/{image_id}"
+  },
+  {
+    "name": "Delete Gallery Transcript",
+    "detail": "inference",
+    "value": "DELETE /api/inference/audio/transcripts/{transcript_id}"
+  },
+  {
+    "name": "Delete Gallery Video",
+    "detail": "inference",
+    "value": "DELETE /api/inference/video/gallery/{video_id}"
+  },
+  {
+    "name": "Delete Openai Container",
+    "detail": "inference",
+    "value": "POST /api/inference/external/openai/containers/delete"
+  },
+  {
+    "name": "Diffusion Download Plan",
+    "detail": "inference",
+    "value": "POST /api/inference/images/download-plan"
+  },
+  {
+    "name": "Diffusion Generate Progress",
+    "detail": "inference",
+    "value": "GET /api/inference/images/generate-progress"
+  },
+  {
+    "name": "Diffusion Inference Info",
+    "detail": "inference",
+    "value": "GET /api/inference/images/info"
+  },
+  {
+    "name": "Diffusion Load Progress",
+    "detail": "inference",
+    "value": "GET /api/inference/images/load-progress"
+  },
+  {
+    "name": "Diffusion Status",
+    "detail": "inference",
+    "value": "GET /api/inference/images/status"
+  },
+  {
+    "name": "Enqueue Diffusion Image",
+    "detail": "inference",
+    "value": "POST /api/inference/images/queue"
+  },
+  {
+    "name": "Estimate Memory",
+    "detail": "inference",
+    "value": "POST /api/inference/estimate-memory"
+  },
+  {
+    "name": "Export Gallery Video",
+    "detail": "inference",
+    "value": "GET /api/inference/video/gallery/{video_id}/export"
+  },
+  {
+    "name": "Extract Gallery Video Audio",
+    "detail": "inference",
+    "value": "POST /api/inference/video/gallery/{video_id}/audio-input"
+  },
+  {
+    "name": "Fast Verify Availability",
+    "detail": "inference",
+    "value": "POST /api/inference/fast-verify-availability"
+  },
+  {
+    "name": "Generate Audio",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/generate"
+  },
+  {
+    "name": "Generate Diffusion Image",
+    "detail": "inference",
+    "value": "POST /api/inference/images/generate"
+  },
+  {
+    "name": "Generate Stream",
+    "detail": "inference",
+    "value": "POST /api/inference/generate/stream"
+  },
+  {
+    "name": "Generate Video",
+    "detail": "inference",
+    "value": "POST /api/inference/video/generate"
+  },
+  {
+    "name": "Get Active Generations",
+    "detail": "inference",
+    "value": "GET /api/inference/active-generations"
+  },
+  {
+    "name": "Get Api Monitor",
+    "detail": "inference",
+    "value": "GET /api/inference/monitor"
+  },
+  {
+    "name": "Get Api Monitor Entry",
+    "detail": "inference",
+    "value": "GET /api/inference/monitor/{entry_id}"
+  },
+  {
+    "name": "Get Audio Input File",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/inputs/{input_id}/file"
+  },
+  {
+    "name": "Get Audio Voice File",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/voices/{voice_id}/file"
+  },
+  {
+    "name": "Get Chat Generation Run",
+    "detail": "inference",
+    "value": "GET /api/inference/chat-runs/{run_id}"
+  },
+  {
+    "name": "Get Gallery Audio File",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/gallery/{audio_id}/file"
+  },
+  {
+    "name": "Get Gallery Audio File Signed",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/gallery/{audio_id}/file-signed"
+  },
+  {
+    "name": "Get Gallery Audio Signed Url",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/gallery/{audio_id}/signed-url"
+  },
+  {
+    "name": "Get Gallery Audio Source File",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/gallery/{audio_id}/source/file"
+  },
+  {
+    "name": "Get Gallery Image File",
+    "detail": "inference",
+    "value": "GET /api/inference/images/gallery/{image_id}/file"
+  },
+  {
+    "name": "Get Gallery Image File Signed",
+    "detail": "inference",
+    "value": "GET /api/inference/images/gallery/{image_id}/file-signed"
+  },
+  {
+    "name": "Get Gallery Image Signed Url",
+    "detail": "inference",
+    "value": "GET /api/inference/images/gallery/{image_id}/signed-url"
+  },
+  {
+    "name": "Get Gallery Transcript",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/transcripts/{transcript_id}"
+  },
+  {
+    "name": "Get Gallery Video File",
+    "detail": "inference",
+    "value": "GET /api/inference/video/gallery/{video_id}/file"
+  },
+  {
+    "name": "Get Gallery Video File Signed",
+    "detail": "inference",
+    "value": "GET /api/inference/video/gallery/{video_id}/file-signed"
+  },
+  {
+    "name": "Get Gallery Video Frame",
+    "detail": "inference",
+    "value": "GET /api/inference/video/gallery/{video_id}/frame"
+  },
+  {
+    "name": "Get Gallery Video Signed Url",
+    "detail": "inference",
+    "value": "GET /api/inference/video/gallery/{video_id}/signed-url"
+  },
+  {
+    "name": "Get Llama Flags",
+    "detail": "inference",
+    "value": "GET /api/inference/llama-flags"
+  },
+  {
+    "name": "Get Load Progress",
+    "detail": "inference",
+    "value": "GET /api/inference/load-progress"
+  },
+  {
+    "name": "Get Sampling Defaults",
+    "detail": "inference",
+    "value": "GET /api/inference/sampling-defaults"
+  },
+  {
+    "name": "Get Search Image Thumbnail",
+    "detail": "inference",
+    "value": "GET /api/inference/search-images/{image_id}"
+  },
+  {
+    "name": "Get Tool Task By Label",
+    "detail": "inference",
+    "value": "GET /api/inference/tool-tasks/by-label"
+  },
+  {
+    "name": "Images Batching Race",
+    "detail": "inference",
+    "value": "POST /api/inference/images/batching/race"
+  },
+  {
+    "name": "Inference Status",
+    "detail": "inference",
+    "value": "GET /api/inference/status"
+  },
+  {
+    "name": "Install Latest Transformers Route",
+    "detail": "inference",
+    "value": "POST /api/inference/install-latest-transformers"
+  },
+  {
+    "name": "Int8 Prefill Availability",
+    "detail": "inference",
+    "value": "POST /api/inference/int8-prefill-availability"
+  },
+  {
+    "name": "List Audio Voices",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/voices"
+  },
+  {
+    "name": "List Diffusion Queue",
+    "detail": "inference",
+    "value": "GET /api/inference/images/queue"
+  },
+  {
+    "name": "List Gallery Audio",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/gallery"
+  },
+  {
+    "name": "List Gallery Images",
+    "detail": "inference",
+    "value": "GET /api/inference/images/gallery"
+  },
+  {
+    "name": "List Gallery Transcripts",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/transcripts"
+  },
+  {
+    "name": "List Gallery Videos",
+    "detail": "inference",
+    "value": "GET /api/inference/video/gallery"
+  },
+  {
+    "name": "List Openai Containers",
+    "detail": "inference",
+    "value": "POST /api/inference/external/openai/containers/list"
+  },
+  {
+    "name": "List Sandbox Files",
+    "detail": "inference",
+    "value": "GET /api/inference/sandbox/{session_id}"
+  },
+  {
+    "name": "Load Diffusion Model",
+    "detail": "inference",
+    "value": "POST /api/inference/images/load"
+  },
+  {
+    "name": "Load Model",
+    "detail": "inference",
+    "value": "POST /api/inference/load"
+  },
+  {
+    "name": "Load Video Model",
+    "detail": "inference",
+    "value": "POST /api/inference/video/load"
+  },
+  {
+    "name": "Loaded Inference Models",
+    "detail": "inference",
+    "value": "GET /api/inference/loaded-models"
+  },
+  {
+    "name": "Lookup Search Images",
+    "detail": "inference",
+    "value": "POST /api/inference/search-images/lookup"
+  },
+  {
+    "name": "Mask Segment",
+    "detail": "inference",
+    "value": "POST /api/inference/images/segment"
+  },
+  {
+    "name": "Mask Segmenter Cancel",
+    "detail": "inference",
+    "value": "POST /api/inference/images/segment/cancel"
+  },
+  {
+    "name": "Mask Segmenter Download",
+    "detail": "inference",
+    "value": "POST /api/inference/images/segment/download"
+  },
+  {
+    "name": "Mask Segmenter Release",
+    "detail": "inference",
+    "value": "POST /api/inference/images/segment/release"
+  },
+  {
+    "name": "Mask Segmenter Status",
+    "detail": "inference",
+    "value": "GET /api/inference/images/segment/status"
+  },
+  {
+    "name": "Media Catalog",
+    "detail": "inference",
+    "value": "GET /api/inference/media/catalog"
+  },
+  {
+    "name": "Mlx Drafters",
+    "detail": "inference",
+    "value": "POST /api/inference/mlx-drafters"
+  },
+  {
+    "name": "Move Diffusion Queue Job",
+    "detail": "inference",
+    "value": "POST /api/inference/images/queue/{job_id}/move"
+  },
+  {
+    "name": "Move Gallery Audio",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/gallery/{audio_id}/move"
+  },
+  {
+    "name": "Move Gallery Image",
+    "detail": "inference",
+    "value": "POST /api/inference/images/gallery/{image_id}/move"
+  },
+  {
+    "name": "Move Gallery Video",
+    "detail": "inference",
+    "value": "POST /api/inference/video/gallery/{video_id}/move"
+  },
+  {
+    "name": "Open Sandbox File",
+    "detail": "inference",
+    "value": "POST /api/inference/sandbox/{session_id}/open"
+  },
+  {
+    "name": "Openai Audio Speech",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/speech"
+  },
+  {
+    "name": "Openai Audio Transcriptions",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/transcriptions"
+  },
+  {
+    "name": "Openai Audio Translations",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/translations"
+  },
+  {
+    "name": "Openai Chat Completions",
+    "detail": "inference",
+    "value": "POST /api/inference/chat/completions"
+  },
+  {
+    "name": "Openai Completions",
+    "detail": "inference",
+    "value": "POST /api/inference/completions"
+  },
+  {
+    "name": "Openai Create Video",
+    "detail": "inference",
+    "value": "POST /api/inference/videos"
+  },
+  {
+    "name": "Openai Delete Video",
+    "detail": "inference",
+    "value": "DELETE /api/inference/videos/{video_id}"
+  },
+  {
+    "name": "Openai Download Video Content",
+    "detail": "inference",
+    "value": "GET /api/inference/videos/{video_id}/content"
+  },
+  {
+    "name": "Openai Embeddings",
+    "detail": "inference",
+    "value": "POST /api/inference/embeddings"
+  },
+  {
+    "name": "Openai Image Generations",
+    "detail": "inference",
+    "value": "POST /api/inference/images/generations"
+  },
+  {
+    "name": "Openai List Models",
+    "detail": "inference",
+    "value": "GET /api/inference/models"
+  },
+  {
+    "name": "Openai List Videos",
+    "detail": "inference",
+    "value": "GET /api/inference/videos"
+  },
+  {
+    "name": "Openai Responses",
+    "detail": "inference",
+    "value": "POST /api/inference/responses"
+  },
+  {
+    "name": "Openai Retrieve Model",
+    "detail": "inference",
+    "value": "GET /api/inference/models/{model_id}"
+  },
+  {
+    "name": "Openai Retrieve Video",
+    "detail": "inference",
+    "value": "GET /api/inference/videos/{video_id}"
+  },
+  {
+    "name": "Preview Restyle",
+    "detail": "inference",
+    "value": "POST /api/inference/video/restyle/preview"
+  },
+  {
+    "name": "Prompt Upsampler Cancel",
+    "detail": "inference",
+    "value": "POST /api/inference/images/prompt-upsampler/cancel"
+  },
+  {
+    "name": "Prompt Upsampler Download",
+    "detail": "inference",
+    "value": "POST /api/inference/images/prompt-upsampler/download"
+  },
+  {
+    "name": "Prompt Upsampler Preview",
+    "detail": "inference",
+    "value": "POST /api/inference/images/prompt-upsampler/preview"
+  },
+  {
+    "name": "Prompt Upsampler Release",
+    "detail": "inference",
+    "value": "POST /api/inference/images/prompt-upsampler/release"
+  },
+  {
+    "name": "Prompt Upsampler Status",
+    "detail": "inference",
+    "value": "GET /api/inference/images/prompt-upsampler/status"
+  },
+  {
+    "name": "Prompt Upsampler Warm",
+    "detail": "inference",
+    "value": "POST /api/inference/images/prompt-upsampler/warm"
+  },
+  {
+    "name": "Restyle Media",
+    "detail": "inference",
+    "value": "GET /api/inference/video/restyle/{job_id}/{kind}.mp4"
+  },
+  {
+    "name": "Restyle Progress",
+    "detail": "inference",
+    "value": "GET /api/inference/video/restyle/progress"
+  },
+  {
+    "name": "Restyle Status",
+    "detail": "inference",
+    "value": "GET /api/inference/video/restyle/status"
+  },
+  {
+    "name": "Resume Chat Completions",
+    "detail": "inference",
+    "value": "POST /api/inference/chat/completions/resume/{stream_id}"
+  },
+  {
+    "name": "Reveal Sandbox Dir",
+    "detail": "inference",
+    "value": "POST /api/inference/sandbox/{session_id}/reveal"
+  },
+  {
+    "name": "Run Audio Workflow",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/run"
+  },
+  {
+    "name": "Serve Sandbox File",
+    "detail": "inference",
+    "value": "HEAD /api/inference/sandbox/{session_id}/{filename}"
+  },
+  {
+    "name": "Serve Sandbox File",
+    "detail": "inference",
+    "value": "GET /api/inference/sandbox/{session_id}/{filename}"
+  },
+  {
+    "name": "Setup Restyle",
+    "detail": "inference",
+    "value": "POST /api/inference/video/restyle/setup"
+  },
+  {
+    "name": "Start Restyle",
+    "detail": "inference",
+    "value": "POST /api/inference/video/restyle"
+  },
+  {
+    "name": "Stop Tool Task",
+    "detail": "inference",
+    "value": "POST /api/inference/tool-tasks/{task_id}/stop"
+  },
+  {
+    "name": "Stt Download",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/stt/download"
+  },
+  {
+    "name": "Stt Download Cancel",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/stt/download/cancel"
+  },
+  {
+    "name": "Stt Load",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/stt/load"
+  },
+  {
+    "name": "Stt Model Capabilities",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/stt/capabilities"
+  },
+  {
+    "name": "Stt Status",
+    "detail": "inference",
+    "value": "GET /api/inference/audio/stt/status"
+  },
+  {
+    "name": "Stt Unload",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/stt/unload"
+  },
+  {
+    "name": "Stt Validate",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/stt/validate"
+  },
+  {
+    "name": "Tool Approval Status",
+    "detail": "inference",
+    "value": "POST /api/inference/tool-approval-status"
+  },
+  {
+    "name": "Transcribe Audio",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/transcribe"
+  },
+  {
+    "name": "Transcribe Audio Input",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/inputs/{input_id}/transcribe"
+  },
+  {
+    "name": "Transcribe Audio Raw",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/transcribe/raw"
+  },
+  {
+    "name": "Transcribe Audio Source",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/transcribe/source"
+  },
+  {
+    "name": "Unload Diffusion Model",
+    "detail": "inference",
+    "value": "POST /api/inference/images/unload"
+  },
+  {
+    "name": "Unload Model",
+    "detail": "inference",
+    "value": "POST /api/inference/unload"
+  },
+  {
+    "name": "Unload Restyle",
+    "detail": "inference",
+    "value": "POST /api/inference/video/restyle/unload"
+  },
+  {
+    "name": "Unload Video Model",
+    "detail": "inference",
+    "value": "POST /api/inference/video/unload"
+  },
+  {
+    "name": "Update Audio Voice",
+    "detail": "inference",
+    "value": "PATCH /api/inference/audio/voices/{voice_id}"
+  },
+  {
+    "name": "Update Gallery Audio Flags",
+    "detail": "inference",
+    "value": "PATCH /api/inference/audio/gallery/{audio_id}"
+  },
+  {
+    "name": "Update Gallery Image Flags",
+    "detail": "inference",
+    "value": "PATCH /api/inference/images/gallery/{image_id}"
+  },
+  {
+    "name": "Update Gallery Video Flags",
+    "detail": "inference",
+    "value": "PATCH /api/inference/video/gallery/{video_id}"
+  },
+  {
+    "name": "Upload Audio Input",
+    "detail": "inference",
+    "value": "POST /api/inference/audio/inputs"
+  },
+  {
+    "name": "Upload Sandbox File",
+    "detail": "inference",
+    "value": "POST /api/inference/sandbox/{session_id}/upload"
+  },
+  {
+    "name": "Validate Model",
+    "detail": "inference",
+    "value": "POST /api/inference/validate"
+  },
+  {
+    "name": "Video Download Plan",
+    "detail": "inference",
+    "value": "POST /api/inference/video/download-plan"
+  },
+  {
+    "name": "Video Fused Guidance Race",
+    "detail": "inference",
+    "value": "POST /api/inference/video/fused-guidance/race"
+  },
+  {
+    "name": "Video Generate Progress",
+    "detail": "inference",
+    "value": "GET /api/inference/video/generate-progress"
+  },
+  {
+    "name": "Video Load Progress",
+    "detail": "inference",
+    "value": "GET /api/inference/video/load-progress"
+  },
+  {
+    "name": "Video Queue Jobs",
+    "detail": "inference",
+    "value": "GET /api/inference/video/queue"
+  },
+  {
+    "name": "Video Status",
+    "detail": "inference",
+    "value": "GET /api/inference/video/status"
+  },
+  {
+    "name": "Add Item To Project",
+    "detail": "library",
+    "value": "POST /api/library/items/project"
+  },
+  {
+    "name": "Create Folder",
+    "detail": "library",
+    "value": "POST /api/library/folders"
+  },
+  {
+    "name": "Delete Folder",
+    "detail": "library",
+    "value": "DELETE /api/library/folders/{folder_id}"
+  },
+  {
+    "name": "Delete Item",
+    "detail": "library",
+    "value": "POST /api/library/items/delete"
+  },
+  {
+    "name": "Download Item",
+    "detail": "library",
+    "value": "HEAD /api/library/items/download"
+  },
+  {
+    "name": "Download Item",
+    "detail": "library",
+    "value": "GET /api/library/items/download"
+  },
+  {
+    "name": "Get Favorites",
+    "detail": "library",
+    "value": "GET /api/library/favorites"
+  },
+  {
+    "name": "Get Item Stream Url",
+    "detail": "library",
+    "value": "GET /api/library/items/stream-url"
+  },
+  {
+    "name": "Get Item Thumbnail",
+    "detail": "library",
+    "value": "GET /api/library/items/thumbnail"
+  },
+  {
+    "name": "Get Library",
+    "detail": "library",
+    "value": "GET /api/library"
+  },
+  {
+    "name": "Get Locations",
+    "detail": "library",
+    "value": "GET /api/library/locations"
+  },
+  {
+    "name": "Get Upload File",
+    "detail": "library",
+    "value": "GET /api/library/uploads/{upload_id}/file"
+  },
+  {
+    "name": "Mark Item Opened",
+    "detail": "library",
+    "value": "POST /api/library/items/opened"
+  },
+  {
+    "name": "Move Location",
+    "detail": "library",
+    "value": "POST /api/library/locations/move"
+  },
+  {
+    "name": "Patch Folder",
+    "detail": "library",
+    "value": "PATCH /api/library/folders/{folder_id}"
+  },
+  {
+    "name": "Patch Item",
+    "detail": "library",
+    "value": "PATCH /api/library/items"
+  },
+  {
+    "name": "Put Upload Text",
+    "detail": "library",
+    "value": "PUT /api/library/uploads/{upload_id}/text"
+  },
+  {
+    "name": "Reveal Item",
+    "detail": "library",
+    "value": "POST /api/library/items/reveal"
+  },
+  {
+    "name": "Reveal Location",
+    "detail": "library",
+    "value": "POST /api/library/locations/reveal"
+  },
+  {
+    "name": "Stream Item",
+    "detail": "library",
+    "value": "HEAD /api/library/items/stream"
+  },
+  {
+    "name": "Stream Item",
+    "detail": "library",
+    "value": "GET /api/library/items/stream"
+  },
+  {
+    "name": "Upload Files",
+    "detail": "library",
+    "value": "POST /api/library/uploads"
+  },
+  {
+    "name": "Llama Backend Status",
+    "detail": "llama",
+    "value": "GET /api/llama/backend"
+  },
+  {
+    "name": "Llama Backend Switch",
+    "detail": "llama",
+    "value": "POST /api/llama/backend"
+  },
+  {
+    "name": "Llama Update",
+    "detail": "llama",
+    "value": "POST /api/llama/update"
+  },
+  {
+    "name": "Llama Update Changelog",
+    "detail": "llama",
+    "value": "GET /api/llama/update-changelog"
+  },
+  {
+    "name": "Llama Update Status",
+    "detail": "llama",
+    "value": "GET /api/llama/update-status"
+  },
+  {
+    "name": "Answer Google Approval",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/connectors/google-approval/{approval_id}"
+  },
+  {
+    "name": "Call Mcp Ui Tool",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/{server_id}/ui-tool-call"
+  },
+  {
+    "name": "Cancel Oauth Flow",
+    "detail": "mcp",
+    "value": "DELETE /api/mcp/servers/oauth/flows/{flow_id}"
+  },
+  {
+    "name": "Complete Pending Oauth Signin",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/oauth/complete"
+  },
+  {
+    "name": "Create Mcp Server",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/"
+  },
+  {
+    "name": "Decode Stdio Command",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/stdio/decode"
+  },
+  {
+    "name": "Delete Mcp Server",
+    "detail": "mcp",
+    "value": "DELETE /api/mcp/servers/{server_id}"
+  },
+  {
+    "name": "Encode Stdio Command",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/stdio/encode"
+  },
+  {
+    "name": "Get Google Approval",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/connectors/google-approval/{approval_id}"
+  },
+  {
+    "name": "Get Oauth Flow",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/oauth/flows/{flow_id}"
+  },
+  {
+    "name": "Get Signin Probe",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/probes/{probe_id}"
+  },
+  {
+    "name": "Import Local Mcp Servers",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/import/local"
+  },
+  {
+    "name": "Import Mcp Servers",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/import"
+  },
+  {
+    "name": "Install Unreal Tools",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/builtins/unreal/install-tools"
+  },
+  {
+    "name": "List Auth State",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/auth-state"
+  },
+  {
+    "name": "List Builtins",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/builtins"
+  },
+  {
+    "name": "List Connectors",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/connectors"
+  },
+  {
+    "name": "List Local Mcp Servers",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/import/local"
+  },
+  {
+    "name": "List Mcp Server Tools",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/{server_id}/tools"
+  },
+  {
+    "name": "List Mcp Servers",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/"
+  },
+  {
+    "name": "List Pending Oauth Signins",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/oauth/pending"
+  },
+  {
+    "name": "List Research Search Tools",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/research-tools"
+  },
+  {
+    "name": "Read Mcp Ui Resource",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/{server_id}/ui-resource"
+  },
+  {
+    "name": "Refresh Mcp Server Tools",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/{server_id}/refresh"
+  },
+  {
+    "name": "Replace Google Client",
+    "detail": "mcp",
+    "value": "PUT /api/mcp/servers/connectors/google-client"
+  },
+  {
+    "name": "Replace Local Token",
+    "detail": "mcp",
+    "value": "PUT /api/mcp/servers/import/local"
+  },
+  {
+    "name": "Scan Local Servers",
+    "detail": "mcp",
+    "value": "GET /api/mcp/servers/import/local/scan"
+  },
+  {
+    "name": "Setup Blender",
+    "detail": "mcp",
+    "value": "PUT /api/mcp/servers/builtins/blender"
+  },
+  {
+    "name": "Setup Editor",
+    "detail": "mcp",
+    "value": "PUT /api/mcp/servers/builtins/{editor}"
+  },
+  {
+    "name": "Sign Out Mcp Server",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/{server_id}/oauth/sign-out"
+  },
+  {
+    "name": "Start Oauth Sign In",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/{server_id}/oauth/start"
+  },
+  {
+    "name": "Submit Dropbox Code",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/oauth/flows/{flow_id}/dropbox-code"
+  },
+  {
+    "name": "Test Blender",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/builtins/blender/test"
+  },
+  {
+    "name": "Test Editor",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/builtins/{editor}/test"
+  },
+  {
+    "name": "Test Mcp Server",
+    "detail": "mcp",
+    "value": "POST /api/mcp/servers/test"
+  },
+  {
+    "name": "Update Mcp Server",
+    "detail": "mcp",
+    "value": "PUT /api/mcp/servers/{server_id}"
+  },
+  {
+    "name": "Add Scan Folder Endpoint",
+    "detail": "models",
+    "value": "POST /api/models/scan-folders"
+  },
+  {
+    "name": "Browse Folders",
+    "detail": "models",
+    "value": "GET /api/models/browse-folders"
+  },
+  {
+    "name": "Check Embedding Model",
+    "detail": "models",
+    "value": "GET /api/models/check-embedding/{model_name}"
+  },
+  {
+    "name": "Check Vision Model",
+    "detail": "models",
+    "value": "GET /api/models/check-vision/{model_name}"
+  },
+  {
+    "name": "Create Browse Folder",
+    "detail": "models",
+    "value": "POST /api/models/browse-folders"
+  },
+  {
+    "name": "Delete Cached Model",
+    "detail": "models",
+    "value": "DELETE /api/models/delete-cached"
+  },
+  {
+    "name": "Delete Finetuned Model",
+    "detail": "models",
+    "value": "DELETE /api/models/delete-finetuned"
+  },
+  {
+    "name": "Discard Remote Code Download",
+    "detail": "models",
+    "value": "POST /api/models/discard-remote-code"
+  },
+  {
+    "name": "Get Cached Model Path",
+    "detail": "models",
+    "value": "GET /api/models/cached-model-path"
+  },
+  {
+    "name": "Get Download Progress",
+    "detail": "models",
+    "value": "GET /api/models/download-progress"
+  },
+  {
+    "name": "Get Export Size",
+    "detail": "models",
+    "value": "GET /api/models/export-size"
+  },
+  {
+    "name": "Get Gguf Download Progress",
+    "detail": "models",
+    "value": "GET /api/models/gguf-download-progress"
+  },
+  {
+    "name": "Get Gguf Variants",
+    "detail": "models",
+    "value": "GET /api/models/gguf-variants"
+  },
+  {
+    "name": "Get Kv Cache Estimate",
+    "detail": "models",
+    "value": "GET /api/models/kv-cache-estimate"
+  },
+  {
+    "name": "Get Lora Base Model",
+    "detail": "models",
+    "value": "GET /api/models/loras/{lora_path}/base-model"
+  },
+  {
+    "name": "Get Model Config",
+    "detail": "models",
+    "value": "GET /api/models/config/{model_name}"
+  },
+  {
+    "name": "Get Recommended Folders",
+    "detail": "models",
+    "value": "GET /api/models/recommended-folders"
+  },
+  {
+    "name": "Get Scan Folders",
+    "detail": "models",
+    "value": "GET /api/models/scan-folders"
+  },
+  {
+    "name": "List Cached Gguf",
+    "detail": "models",
+    "value": "GET /api/models/cached-gguf"
+  },
+  {
+    "name": "List Cached Models",
+    "detail": "models",
+    "value": "GET /api/models/cached-models"
+  },
+  {
+    "name": "List Checkpoints",
+    "detail": "models",
+    "value": "GET /api/models/checkpoints"
+  },
+  {
+    "name": "List Local Models",
+    "detail": "models",
+    "value": "GET /api/models/local"
+  },
+  {
+    "name": "List Models",
+    "detail": "models",
+    "value": "GET /api/models/list"
+  },
+  {
+    "name": "Remove Scan Folder Endpoint",
+    "detail": "models",
+    "value": "DELETE /api/models/scan-folders/{folder_id}"
+  },
+  {
+    "name": "Reveal Cached Model",
+    "detail": "models",
+    "value": "POST /api/models/reveal-cached-model"
+  },
+  {
+    "name": "Scan Diffusion Controlnets",
+    "detail": "models",
+    "value": "GET /api/models/diffusion-controlnets"
+  },
+  {
+    "name": "Scan Diffusion Embeddings",
+    "detail": "models",
+    "value": "GET /api/models/diffusion-embeddings"
+  },
+  {
+    "name": "Scan Diffusion Loras",
+    "detail": "models",
+    "value": "GET /api/models/diffusion-loras"
+  },
+  {
+    "name": "Scan Loras",
+    "detail": "models",
+    "value": "GET /api/models/loras"
+  },
+  {
+    "name": "Scan Model Remote Code",
+    "detail": "models",
+    "value": "POST /api/models/remote-code-scan"
+  },
+  {
+    "name": "Cancel Npu Download",
+    "detail": "npu",
+    "value": "POST /api/npu/models/{model_id}/download/cancel"
+  },
+  {
+    "name": "Delete Npu Checkpoint",
+    "detail": "npu",
+    "value": "DELETE /api/npu/checkpoints/{checkpoint}"
+  },
+  {
+    "name": "Delete Npu Model",
+    "detail": "npu",
+    "value": "DELETE /api/npu/models/{model_id}"
+  },
+  {
+    "name": "Download Npu Model",
+    "detail": "npu",
+    "value": "POST /api/npu/models/{model_id}/download"
+  },
+  {
+    "name": "Enable Npu",
+    "detail": "npu",
+    "value": "POST /api/npu/enable"
+  },
+  {
+    "name": "Follow Npu Download",
+    "detail": "npu",
+    "value": "GET /api/npu/models/{model_id}/download"
+  },
+  {
+    "name": "List Npu Downloads",
+    "detail": "npu",
+    "value": "GET /api/npu/downloads"
+  },
+  {
+    "name": "List Npu Models",
+    "detail": "npu",
+    "value": "GET /api/npu/models"
+  },
+  {
+    "name": "Npu Compat",
+    "detail": "npu",
+    "value": "GET /api/npu/compat"
+  },
+  {
+    "name": "Npu Status",
+    "detail": "npu",
+    "value": "GET /api/npu/status"
+  },
+  {
+    "name": "Analyze Audio",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/analyze"
+  },
+  {
+    "name": "Ane Prefill Availability",
+    "detail": "openai-compat",
+    "value": "POST /v1/ane-prefill-availability"
+  },
+  {
+    "name": "Anthropic Count Tokens",
+    "detail": "openai-compat",
+    "value": "POST /v1/messages/count_tokens"
+  },
+  {
+    "name": "Anthropic Messages",
+    "detail": "openai-compat",
+    "value": "POST /v1/messages"
+  },
+  {
+    "name": "Cancel Audio Run",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/cancel"
+  },
+  {
+    "name": "Cancel Fine Tuning Job",
+    "detail": "openai-compat",
+    "value": "POST /v1/fine_tuning/jobs/{job_id}/cancel"
+  },
+  {
+    "name": "Cancel Resumable Chat Completions",
+    "detail": "openai-compat",
+    "value": "DELETE /v1/chat/completions/resume/{stream_id}"
+  },
+  {
+    "name": "Chat Count Tokens",
+    "detail": "openai-compat",
+    "value": "POST /v1/chat/count_tokens"
+  },
+  {
+    "name": "Create Audio Voice",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/voices"
+  },
+  {
+    "name": "Create File",
+    "detail": "openai-compat",
+    "value": "POST /v1/files"
+  },
+  {
+    "name": "Create Fine Tuning Job",
+    "detail": "openai-compat",
+    "value": "POST /v1/fine_tuning/jobs"
+  },
+  {
+    "name": "Create Openai Container",
+    "detail": "openai-compat",
+    "value": "POST /v1/external/openai/containers/create"
+  },
+  {
+    "name": "Create Sandbox Download Link",
+    "detail": "openai-compat",
+    "value": "POST /v1/sandbox-download-link"
+  },
+  {
+    "name": "Delete Audio Input",
+    "detail": "openai-compat",
+    "value": "DELETE /v1/audio/inputs/{input_id}"
+  },
+  {
+    "name": "Delete Audio Voice",
+    "detail": "openai-compat",
+    "value": "DELETE /v1/audio/voices/{voice_id}"
+  },
+  {
+    "name": "Delete Openai Container",
+    "detail": "openai-compat",
+    "value": "POST /v1/external/openai/containers/delete"
+  },
+  {
+    "name": "Estimate Memory",
+    "detail": "openai-compat",
+    "value": "POST /v1/estimate-memory"
+  },
+  {
+    "name": "Fast Verify Availability",
+    "detail": "openai-compat",
+    "value": "POST /v1/fast-verify-availability"
+  },
+  {
+    "name": "Generate Audio",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/generate"
+  },
+  {
+    "name": "Generate Stream",
+    "detail": "openai-compat",
+    "value": "POST /v1/generate/stream"
+  },
+  {
+    "name": "Get Audio Input File",
+    "detail": "openai-compat",
+    "value": "GET /v1/audio/inputs/{input_id}/file"
+  },
+  {
+    "name": "Get Audio Voice File",
+    "detail": "openai-compat",
+    "value": "GET /v1/audio/voices/{voice_id}/file"
+  },
+  {
+    "name": "Get Gallery Audio File",
+    "detail": "openai-compat",
+    "value": "GET /v1/audio/gallery/{audio_id}/file"
+  },
+  {
+    "name": "Get Gallery Audio File Signed",
+    "detail": "openai-compat",
+    "value": "GET /v1/audio/gallery/{audio_id}/file-signed"
+  },
+  {
+    "name": "Get Gallery Audio Signed Url",
+    "detail": "openai-compat",
+    "value": "GET /v1/audio/gallery/{audio_id}/signed-url"
+  },
+  {
+    "name": "Get Llama Flags",
+    "detail": "openai-compat",
+    "value": "GET /v1/llama-flags"
+  },
+  {
+    "name": "Get Load Progress",
+    "detail": "openai-compat",
+    "value": "GET /v1/load-progress"
+  },
+  {
+    "name": "Inference Status",
+    "detail": "openai-compat",
+    "value": "GET /v1/status"
+  },
+  {
+    "name": "Int8 Prefill Availability",
+    "detail": "openai-compat",
+    "value": "POST /v1/int8-prefill-availability"
+  },
+  {
+    "name": "List Audio Voices",
+    "detail": "openai-compat",
+    "value": "GET /v1/audio/voices"
+  },
+  {
+    "name": "List Files",
+    "detail": "openai-compat",
+    "value": "GET /v1/files"
+  },
+  {
+    "name": "List Fine Tuning Checkpoints",
+    "detail": "openai-compat",
+    "value": "GET /v1/fine_tuning/jobs/{job_id}/checkpoints"
+  },
+  {
+    "name": "List Fine Tuning Events",
+    "detail": "openai-compat",
+    "value": "GET /v1/fine_tuning/jobs/{job_id}/events"
+  },
+  {
+    "name": "List Fine Tuning Jobs",
+    "detail": "openai-compat",
+    "value": "GET /v1/fine_tuning/jobs"
+  },
+  {
+    "name": "List Openai Containers",
+    "detail": "openai-compat",
+    "value": "POST /v1/external/openai/containers/list"
+  },
+  {
+    "name": "List Sandbox Files",
+    "detail": "openai-compat",
+    "value": "GET /v1/sandbox/{session_id}"
+  },
+  {
+    "name": "Load Model",
+    "detail": "openai-compat",
+    "value": "POST /v1/load"
+  },
+  {
+    "name": "Mlx Drafters",
+    "detail": "openai-compat",
+    "value": "POST /v1/mlx-drafters"
+  },
+  {
+    "name": "Open Sandbox File",
+    "detail": "openai-compat",
+    "value": "POST /v1/sandbox/{session_id}/open"
+  },
+  {
+    "name": "Openai Audio Speech",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/speech"
+  },
+  {
+    "name": "Openai Audio Transcriptions",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/transcriptions"
+  },
+  {
+    "name": "Openai Audio Translations",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/translations"
+  },
+  {
+    "name": "Openai Chat Completions",
+    "detail": "openai-compat",
+    "value": "POST /v1/chat/completions"
+  },
+  {
+    "name": "Openai Completions",
+    "detail": "openai-compat",
+    "value": "POST /v1/completions"
+  },
+  {
+    "name": "Openai Create Video",
+    "detail": "openai-compat",
+    "value": "POST /v1/videos"
+  },
+  {
+    "name": "Openai Delete Video",
+    "detail": "openai-compat",
+    "value": "DELETE /v1/videos/{video_id}"
+  },
+  {
+    "name": "Openai Download Video Content",
+    "detail": "openai-compat",
+    "value": "GET /v1/videos/{video_id}/content"
+  },
+  {
+    "name": "Openai Embeddings",
+    "detail": "openai-compat",
+    "value": "POST /v1/embeddings"
+  },
+  {
+    "name": "Openai Image Generations",
+    "detail": "openai-compat",
+    "value": "POST /v1/images/generations"
+  },
+  {
+    "name": "Openai List Models",
+    "detail": "openai-compat",
+    "value": "GET /v1/models"
+  },
+  {
+    "name": "Openai List Videos",
+    "detail": "openai-compat",
+    "value": "GET /v1/videos"
+  },
+  {
+    "name": "Openai Responses",
+    "detail": "openai-compat",
+    "value": "POST /v1/responses"
+  },
+  {
+    "name": "Openai Retrieve Model",
+    "detail": "openai-compat",
+    "value": "GET /v1/models/{model_id}"
+  },
+  {
+    "name": "Openai Retrieve Video",
+    "detail": "openai-compat",
+    "value": "GET /v1/videos/{video_id}"
+  },
+  {
+    "name": "Pause Or Resume Fine Tuning Job",
+    "detail": "openai-compat",
+    "value": "POST /v1/fine_tuning/jobs/{job_id}/resume"
+  },
+  {
+    "name": "Pause Or Resume Fine Tuning Job",
+    "detail": "openai-compat",
+    "value": "POST /v1/fine_tuning/jobs/{job_id}/pause"
+  },
+  {
+    "name": "Read Instance Capabilities",
+    "detail": "openai-compat",
+    "value": "GET /v1/unsloth/capabilities"
+  },
+  {
+    "name": "Resume Chat Completions",
+    "detail": "openai-compat",
+    "value": "POST /v1/chat/completions/resume/{stream_id}"
+  },
+  {
+    "name": "Retrieve File",
+    "detail": "openai-compat",
+    "value": "GET /v1/files/{file_id}"
+  },
+  {
+    "name": "Retrieve Fine Tuning Job",
+    "detail": "openai-compat",
+    "value": "GET /v1/fine_tuning/jobs/{job_id}"
+  },
+  {
+    "name": "Reveal Sandbox Dir",
+    "detail": "openai-compat",
+    "value": "POST /v1/sandbox/{session_id}/reveal"
+  },
+  {
+    "name": "Run Audio Workflow",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/run"
+  },
+  {
+    "name": "Serve Sandbox File",
+    "detail": "openai-compat",
+    "value": "HEAD /v1/sandbox/{session_id}/{filename}"
+  },
+  {
+    "name": "Serve Sandbox File",
+    "detail": "openai-compat",
+    "value": "GET /v1/sandbox/{session_id}/{filename}"
+  },
+  {
+    "name": "Unload Model",
+    "detail": "openai-compat",
+    "value": "POST /v1/unload"
+  },
+  {
+    "name": "Update Audio Voice",
+    "detail": "openai-compat",
+    "value": "PATCH /v1/audio/voices/{voice_id}"
+  },
+  {
+    "name": "Upload Audio Input",
+    "detail": "openai-compat",
+    "value": "POST /v1/audio/inputs"
+  },
+  {
+    "name": "Upload Sandbox File",
+    "detail": "openai-compat",
+    "value": "POST /v1/sandbox/{session_id}/upload"
+  },
+  {
+    "name": "Validate Model",
+    "detail": "openai-compat",
+    "value": "POST /v1/validate"
+  },
+  {
+    "name": "Get Default Chat Template Route",
+    "detail": "picker",
+    "value": "GET /api/picker/chat-template/{model_name}"
+  },
+  {
+    "name": "Validate Chat Template Route",
+    "detail": "picker",
+    "value": "POST /api/picker/validate-chat-template"
+  },
+  {
+    "name": "List Previews",
+    "detail": "preview",
+    "value": "GET /p"
+  },
+  {
+    "name": "Preview Asset",
+    "detail": "preview",
+    "value": "GET /p/_assets/{asset_path}"
+  },
+  {
+    "name": "Preview Chat Checkpoint",
+    "detail": "preview",
+    "value": "POST /p/{run}/{checkpoint}/v1/chat/completions"
+  },
+  {
+    "name": "Preview Chat Latest",
+    "detail": "preview",
+    "value": "POST /p/{run}/v1/chat/completions"
+  },
+  {
+    "name": "Preview Models Checkpoint",
+    "detail": "preview",
+    "value": "GET /p/{run}/{checkpoint}/v1/models"
+  },
+  {
+    "name": "Preview Models Latest",
+    "detail": "preview",
+    "value": "GET /p/{run}/v1/models"
+  },
+  {
+    "name": "Preview Page Checkpoint",
+    "detail": "preview",
+    "value": "GET /p/{run}/{checkpoint}"
+  },
+  {
+    "name": "Preview Page Latest",
+    "detail": "preview",
+    "value": "GET /p/{run}"
+  },
+  {
+    "name": "Export Profile Usage",
+    "detail": "profile",
+    "value": "GET /api/profile/stats/export"
+  },
+  {
+    "name": "Get Profile Stats",
+    "detail": "profile",
+    "value": "GET /api/profile/stats"
+  },
+  {
+    "name": "Bulk Entries",
+    "detail": "prompts",
+    "value": "POST /api/prompts/entries/bulk"
+  },
+  {
+    "name": "Bulk Lists",
+    "detail": "prompts",
+    "value": "POST /api/prompts/lists/bulk"
+  },
+  {
+    "name": "Get Entries",
+    "detail": "prompts",
+    "value": "GET /api/prompts/entries"
+  },
+  {
+    "name": "Get Lists",
+    "detail": "prompts",
+    "value": "GET /api/prompts/lists"
+  },
+  {
+    "name": "Put Entry",
+    "detail": "prompts",
+    "value": "PUT /api/prompts/entries/{entry_id}"
+  },
+  {
+    "name": "Put List",
+    "detail": "prompts",
+    "value": "PUT /api/prompts/lists/{list_id}"
+  },
+  {
+    "name": "Remove Entry",
+    "detail": "prompts",
+    "value": "DELETE /api/prompts/entries/{entry_id}"
+  },
+  {
+    "name": "Remove List",
+    "detail": "prompts",
+    "value": "DELETE /api/prompts/lists/{list_id}"
+  },
+  {
+    "name": "Cancel",
+    "detail": "providers",
+    "value": "DELETE /api/providers/{provider_id}/github/flows/{flow_id}"
+  },
+  {
+    "name": "Cancel Oauth",
+    "detail": "providers",
+    "value": "DELETE /api/providers/{provider_id}/oauth/flows/{flow_id}"
+  },
+  {
+    "name": "Complete Oauth",
+    "detail": "providers",
+    "value": "POST /api/providers/{provider_id}/oauth/flows/{flow_id}/complete"
+  },
+  {
+    "name": "Create Provider Config",
+    "detail": "providers",
+    "value": "POST /api/providers/"
+  },
+  {
+    "name": "Delete Oauth",
+    "detail": "providers",
+    "value": "DELETE /api/providers/{provider_id}/oauth"
+  },
+  {
+    "name": "Delete Provider Config",
+    "detail": "providers",
+    "value": "DELETE /api/providers/{provider_id}"
+  },
+  {
+    "name": "Disconnect",
+    "detail": "providers",
+    "value": "DELETE /api/providers/{provider_id}/github"
+  },
+  {
+    "name": "Get Model Catalog",
+    "detail": "providers",
+    "value": "GET /api/providers/model-catalog"
+  },
+  {
+    "name": "Get Pricing Snapshot",
+    "detail": "providers",
+    "value": "GET /api/providers/pricing"
+  },
+  {
+    "name": "Get Public Key",
+    "detail": "providers",
+    "value": "GET /api/providers/public-key"
+  },
+  {
+    "name": "Get Subscription Usage",
+    "detail": "providers",
+    "value": "GET /api/providers/{provider_id}/codex/usage"
+  },
+  {
+    "name": "List Connection Voices",
+    "detail": "providers",
+    "value": "GET /api/providers/{provider_id}/voices"
+  },
+  {
+    "name": "List Openai Speech Models",
+    "detail": "providers",
+    "value": "GET /api/providers/{provider_id}/speech-models"
+  },
+  {
+    "name": "List Provider Configs",
+    "detail": "providers",
+    "value": "GET /api/providers/"
+  },
+  {
+    "name": "List Provider Model Capabilities",
+    "detail": "providers",
+    "value": "POST /api/providers/model-capabilities"
+  },
+  {
+    "name": "List Provider Models",
+    "detail": "providers",
+    "value": "POST /api/providers/models"
+  },
+  {
+    "name": "List Registry",
+    "detail": "providers",
+    "value": "GET /api/providers/registry"
+  },
+  {
+    "name": "List Subscription Models",
+    "detail": "providers",
+    "value": "GET /api/providers/{provider_id}/codex/models"
+  },
+  {
+    "name": "Load Served Window",
+    "detail": "providers",
+    "value": "POST /api/providers/{provider_id}/served-window"
+  },
+  {
+    "name": "Migrate Provider Api Key",
+    "detail": "providers",
+    "value": "PUT /api/providers/{provider_id}/api-key/migrate"
+  },
+  {
+    "name": "Oauth Status",
+    "detail": "providers",
+    "value": "GET /api/providers/{provider_id}/oauth/flows/{flow_id}"
+  },
+  {
+    "name": "Poll",
+    "detail": "providers",
+    "value": "POST /api/providers/{provider_id}/github/flows/{flow_id}/poll"
+  },
+  {
+    "name": "Start",
+    "detail": "providers",
+    "value": "POST /api/providers/{provider_id}/github/start"
+  },
+  {
+    "name": "Start Oauth",
+    "detail": "providers",
+    "value": "POST /api/providers/{provider_id}/oauth/start"
+  },
+  {
+    "name": "Test Provider",
+    "detail": "providers",
+    "value": "POST /api/providers/test"
+  },
+  {
+    "name": "Update Provider Config",
+    "detail": "providers",
+    "value": "PUT /api/providers/{provider_id}"
+  },
+  {
+    "name": "Cancel Reembed",
+    "detail": "rag",
+    "value": "POST /api/rag/reembed/cancel"
+  },
+  {
+    "name": "Create Knowledge Base",
+    "detail": "rag",
+    "value": "POST /api/rag/knowledge-bases"
+  },
+  {
+    "name": "Delete Document",
+    "detail": "rag",
+    "value": "DELETE /api/rag/documents/{document_id}"
+  },
+  {
+    "name": "Delete Knowledge Base",
+    "detail": "rag",
+    "value": "DELETE /api/rag/knowledge-bases/{kb_id}"
+  },
+  {
+    "name": "Document File Signed",
+    "detail": "rag",
+    "value": "GET /api/rag/documents/{document_id}/file-signed"
+  },
+  {
+    "name": "Document File Url",
+    "detail": "rag",
+    "value": "GET /api/rag/documents/{document_id}/file-url"
+  },
+  {
+    "name": "Extract Text",
+    "detail": "rag",
+    "value": "POST /api/rag/extract-text"
+  },
+  {
+    "name": "Folder Job Events",
+    "detail": "rag",
+    "value": "POST /api/rag/linked-folder-jobs/{job_id}/events"
+  },
+  {
+    "name": "Folder Job Status",
+    "detail": "rag",
+    "value": "GET /api/rag/linked-folder-jobs/{job_id}"
+  },
+  {
+    "name": "Job Events",
+    "detail": "rag",
+    "value": "POST /api/rag/jobs/{job_id}/events"
+  },
+  {
+    "name": "Job Status",
+    "detail": "rag",
+    "value": "GET /api/rag/jobs/{job_id}"
+  },
+  {
+    "name": "Link Kb Folder",
+    "detail": "rag",
+    "value": "POST /api/rag/knowledge-bases/{kb_id}/linked-folders"
+  },
+  {
+    "name": "Link Project Folder",
+    "detail": "rag",
+    "value": "POST /api/rag/projects/{project_id}/linked-folders"
+  },
+  {
+    "name": "Link Server Kb Folder",
+    "detail": "rag",
+    "value": "POST /api/rag/knowledge-bases/{kb_id}/server-linked-folders"
+  },
+  {
+    "name": "Link Server Project Folder",
+    "detail": "rag",
+    "value": "POST /api/rag/projects/{project_id}/server-linked-folders"
+  },
+  {
+    "name": "List All Uploaded Documents",
+    "detail": "rag",
+    "value": "GET /api/rag/documents"
+  },
+  {
+    "name": "List Kb Documents",
+    "detail": "rag",
+    "value": "GET /api/rag/knowledge-bases/{kb_id}/documents"
+  },
+  {
+    "name": "List Knowledge Bases",
+    "detail": "rag",
+    "value": "GET /api/rag/knowledge-bases"
+  },
+  {
+    "name": "List Linked Folders",
+    "detail": "rag",
+    "value": "GET /api/rag/linked-folders"
+  },
+  {
+    "name": "List Project Documents",
+    "detail": "rag",
+    "value": "GET /api/rag/projects/{project_id}/documents"
+  },
+  {
+    "name": "List Server Source Folders",
+    "detail": "rag",
+    "value": "GET /api/rag/server-source-folders"
+  },
+  {
+    "name": "List Thread Documents",
+    "detail": "rag",
+    "value": "GET /api/rag/threads/{thread_id}/documents"
+  },
+  {
+    "name": "Rebuild Folder",
+    "detail": "rag",
+    "value": "POST /api/rag/linked-folders/{folder_id}/rebuild"
+  },
+  {
+    "name": "Reembed Status",
+    "detail": "rag",
+    "value": "GET /api/rag/reembed"
+  },
+  {
+    "name": "Search",
+    "detail": "rag",
+    "value": "POST /api/rag/search"
+  },
+  {
+    "name": "Start Reembed",
+    "detail": "rag",
+    "value": "POST /api/rag/reembed"
+  },
+  {
+    "name": "Sync Folder",
+    "detail": "rag",
+    "value": "POST /api/rag/linked-folders/{folder_id}/sync"
+  },
+  {
+    "name": "Unlink Folder",
+    "detail": "rag",
+    "value": "DELETE /api/rag/linked-folders/{folder_id}"
+  },
+  {
+    "name": "Update Knowledge Base",
+    "detail": "rag",
+    "value": "PATCH /api/rag/knowledge-bases/{kb_id}"
+  },
+  {
+    "name": "Update Linked Folder",
+    "detail": "rag",
+    "value": "PATCH /api/rag/linked-folders/{folder_id}"
+  },
+  {
+    "name": "Upload Kb Document",
+    "detail": "rag",
+    "value": "POST /api/rag/knowledge-bases/{kb_id}/documents"
+  },
+  {
+    "name": "Upload Project Document",
+    "detail": "rag",
+    "value": "POST /api/rag/projects/{project_id}/documents"
+  },
+  {
+    "name": "Upload Thread Document",
+    "detail": "rag",
+    "value": "POST /api/rag/threads/{thread_id}/documents"
+  },
+  {
+    "name": "Active Research Runs",
+    "detail": "research-runs",
+    "value": "GET /api/chat/research-runs/active"
+  },
+  {
+    "name": "Approve Research Plan",
+    "detail": "research-runs",
+    "value": "POST /api/chat/research-runs/{run_id}/approve"
+  },
+  {
+    "name": "Cancel Research Run",
+    "detail": "research-runs",
+    "value": "POST /api/chat/research-runs/{run_id}/cancel"
+  },
+  {
+    "name": "Create Research Run",
+    "detail": "research-runs",
+    "value": "POST /api/chat/research-runs"
+  },
+  {
+    "name": "Get Research Run",
+    "detail": "research-runs",
+    "value": "GET /api/chat/research-runs/{run_id}"
+  },
+  {
+    "name": "Research Events",
+    "detail": "research-runs",
+    "value": "POST /api/chat/research-runs/{run_id}/events"
+  },
+  {
+    "name": "Retry Research Run",
+    "detail": "research-runs",
+    "value": "POST /api/chat/research-runs/{run_id}/retry"
+  },
+  {
+    "name": "Update Research Plan",
+    "detail": "research-runs",
+    "value": "PUT /api/chat/research-runs/{run_id}/plan"
+  },
+  {
+    "name": "Sandbox Capability",
+    "detail": "sandbox",
+    "value": "GET /api/sandbox/capability"
+  },
+  {
+    "name": "Create Scheduled Task",
+    "detail": "scheduled-tasks",
+    "value": "POST /api/scheduled-tasks"
+  },
+  {
+    "name": "Delete Scheduled Task",
+    "detail": "scheduled-tasks",
+    "value": "DELETE /api/scheduled-tasks/{task_id}"
+  },
+  {
+    "name": "Get Scheduled Task",
+    "detail": "scheduled-tasks",
+    "value": "GET /api/scheduled-tasks/{task_id}"
+  },
+  {
+    "name": "List Scheduled Tasks",
+    "detail": "scheduled-tasks",
+    "value": "GET /api/scheduled-tasks"
+  },
+  {
+    "name": "Run Scheduled Task Now",
+    "detail": "scheduled-tasks",
+    "value": "POST /api/scheduled-tasks/{task_id}/run"
+  },
+  {
+    "name": "Scheduled Task Activity",
+    "detail": "scheduled-tasks",
+    "value": "GET /api/scheduled-tasks/runs"
+  },
+  {
+    "name": "Update Scheduled Task",
+    "detail": "scheduled-tasks",
+    "value": "PATCH /api/scheduled-tasks/{task_id}"
+  },
+  {
+    "name": "Add Translate History Settings",
+    "detail": "settings",
+    "value": "POST /api/settings/translate-history"
+  },
+  {
+    "name": "Claim Hub Source Notice",
+    "detail": "settings",
+    "value": "POST /api/settings/hub/source-notice"
+  },
+  {
+    "name": "Clear Diffusion Accelerator Fallback",
+    "detail": "settings",
+    "value": "DELETE /api/settings/diffusion-accelerator-fallback"
+  },
+  {
+    "name": "Clear Hugging Face Token",
+    "detail": "settings",
+    "value": "DELETE /api/settings/hugging-face-token"
+  },
+  {
+    "name": "Clear Translate History Settings",
+    "detail": "settings",
+    "value": "DELETE /api/settings/translate-history"
+  },
+  {
+    "name": "Delete Chat Background Settings",
+    "detail": "settings",
+    "value": "DELETE /api/settings/chat-background"
+  },
+  {
+    "name": "Delete Custom Generation Preset",
+    "detail": "settings",
+    "value": "DELETE /api/settings/generation-presets/{kind}/custom"
+  },
+  {
+    "name": "Delete Igpu Carveout Notice Dismiss",
+    "detail": "settings",
+    "value": "DELETE /api/settings/igpu-carveout-notice/dismiss"
+  },
+  {
+    "name": "Delete Translate History Entry Settings",
+    "detail": "settings",
+    "value": "DELETE /api/settings/translate-history/{entry_id}"
+  },
+  {
+    "name": "Export Debug Logs",
+    "detail": "settings",
+    "value": "GET /api/settings/debug/logs/export"
+  },
+  {
+    "name": "Get Cache Breakdown",
+    "detail": "settings",
+    "value": "GET /api/settings/caches/{key}/breakdown"
+  },
+  {
+    "name": "Get Caches",
+    "detail": "settings",
+    "value": "GET /api/settings/caches"
+  },
+  {
+    "name": "Get Chat Background Image",
+    "detail": "settings",
+    "value": "GET /api/settings/chat-background/image"
+  },
+  {
+    "name": "Get Chat Background Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/chat-background"
+  },
+  {
+    "name": "Get Chat Image Swap Setting",
+    "detail": "settings",
+    "value": "GET /api/settings/chat-image-swap"
+  },
+  {
+    "name": "Get Chat Memory",
+    "detail": "settings",
+    "value": "GET /api/settings/chat-memory"
+  },
+  {
+    "name": "Get Chat Preferences",
+    "detail": "settings",
+    "value": "GET /api/settings/chat-preferences"
+  },
+  {
+    "name": "Get Client Preferences Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/client-preferences"
+  },
+  {
+    "name": "Get Coding Agents",
+    "detail": "settings",
+    "value": "GET /api/settings/coding-agents"
+  },
+  {
+    "name": "Get Cors Origins",
+    "detail": "settings",
+    "value": "GET /api/settings/cors-origins"
+  },
+  {
+    "name": "Get Current Date Prompt",
+    "detail": "settings",
+    "value": "GET /api/settings/current-date-prompt"
+  },
+  {
+    "name": "Get Debug Log",
+    "detail": "settings",
+    "value": "GET /api/settings/debug/logs"
+  },
+  {
+    "name": "Get Debug Log Sources",
+    "detail": "settings",
+    "value": "GET /api/settings/debug/logs/sources"
+  },
+  {
+    "name": "Get Developer Mode",
+    "detail": "settings",
+    "value": "GET /api/settings/developer-mode"
+  },
+  {
+    "name": "Get Diffusion Accelerator Fallback",
+    "detail": "settings",
+    "value": "GET /api/settings/diffusion-accelerator-fallback"
+  },
+  {
+    "name": "Get Download Speed Limit",
+    "detail": "settings",
+    "value": "GET /api/settings/download-speed-limit"
+  },
+  {
+    "name": "Get Download Transport",
+    "detail": "settings",
+    "value": "GET /api/settings/download-transport"
+  },
+  {
+    "name": "Get Embedding Model",
+    "detail": "settings",
+    "value": "GET /api/settings/embedding-model"
+  },
+  {
+    "name": "Get First Token Timeout",
+    "detail": "settings",
+    "value": "GET /api/settings/first-token-timeout"
+  },
+  {
+    "name": "Get Helper Precache",
+    "detail": "settings",
+    "value": "GET /api/settings/helper-precache"
+  },
+  {
+    "name": "Get Hub",
+    "detail": "settings",
+    "value": "GET /api/settings/hub"
+  },
+  {
+    "name": "Get Hugging Face Cache",
+    "detail": "settings",
+    "value": "GET /api/settings/hugging-face-cache"
+  },
+  {
+    "name": "Get Hugging Face Token",
+    "detail": "settings",
+    "value": "GET /api/settings/hugging-face-token"
+  },
+  {
+    "name": "Get Igpu Carveout Notice",
+    "detail": "settings",
+    "value": "GET /api/settings/igpu-carveout-notice"
+  },
+  {
+    "name": "Get Image Generation Preset Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/generation-presets/image"
+  },
+  {
+    "name": "Get Keyless Api Access",
+    "detail": "settings",
+    "value": "GET /api/settings/keyless-api-access"
+  },
+  {
+    "name": "Get Lan Access",
+    "detail": "settings",
+    "value": "GET /api/settings/lan-access"
+  },
+  {
+    "name": "Get Last Local Model",
+    "detail": "settings",
+    "value": "GET /api/settings/last-local-model"
+  },
+  {
+    "name": "Get Learned Memory",
+    "detail": "settings",
+    "value": "GET /api/settings/learned-memory"
+  },
+  {
+    "name": "Get Llama Cpp Path",
+    "detail": "settings",
+    "value": "GET /api/settings/llama-cpp-path"
+  },
+  {
+    "name": "Get Managed Provider Urls",
+    "detail": "settings",
+    "value": "GET /api/settings/managed-provider-urls"
+  },
+  {
+    "name": "Get Mcp Access",
+    "detail": "settings",
+    "value": "GET /api/settings/mcp-access"
+  },
+  {
+    "name": "Get Ml Warmup",
+    "detail": "settings",
+    "value": "GET /api/settings/ml-warmup"
+  },
+  {
+    "name": "Get Model Aliases Setting",
+    "detail": "settings",
+    "value": "GET /api/settings/model-aliases"
+  },
+  {
+    "name": "Get Model Memory",
+    "detail": "settings",
+    "value": "GET /api/settings/model-memory"
+  },
+  {
+    "name": "Get Model Sampling Defaults Route",
+    "detail": "settings",
+    "value": "GET /api/settings/model-sampling-defaults"
+  },
+  {
+    "name": "Get Multi Model",
+    "detail": "settings",
+    "value": "GET /api/settings/multi-model"
+  },
+  {
+    "name": "Get Onboarding Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/onboarding"
+  },
+  {
+    "name": "Get Openai Auto Switch",
+    "detail": "settings",
+    "value": "GET /api/settings/openai-auto-switch"
+  },
+  {
+    "name": "Get Openai Auto Switch Overrides",
+    "detail": "settings",
+    "value": "GET /api/settings/openai-auto-switch/overrides"
+  },
+  {
+    "name": "Get Personalization Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/personalization"
+  },
+  {
+    "name": "Get Pinned Models",
+    "detail": "settings",
+    "value": "GET /api/settings/pinned-models"
+  },
+  {
+    "name": "Get Preview Sharing",
+    "detail": "settings",
+    "value": "GET /api/settings/preview-sharing"
+  },
+  {
+    "name": "Get Projects Home",
+    "detail": "settings",
+    "value": "GET /api/settings/projects-home"
+  },
+  {
+    "name": "Get Remote Access",
+    "detail": "settings",
+    "value": "GET /api/settings/remote-access"
+  },
+  {
+    "name": "Get Sandbox Prepare",
+    "detail": "settings",
+    "value": "GET /api/settings/sandbox/prepare"
+  },
+  {
+    "name": "Get Sandbox Setup",
+    "detail": "settings",
+    "value": "GET /api/settings/sandbox/setup"
+  },
+  {
+    "name": "Get Sandbox Status",
+    "detail": "settings",
+    "value": "GET /api/settings/sandbox"
+  },
+  {
+    "name": "Get Stt Device Setting",
+    "detail": "settings",
+    "value": "GET /api/settings/stt-device"
+  },
+  {
+    "name": "Get Systemone Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/systemone"
+  },
+  {
+    "name": "Get Tool Result Limit",
+    "detail": "settings",
+    "value": "GET /api/settings/tool-result-limit"
+  },
+  {
+    "name": "Get Training Preset Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/generation-presets/training"
+  },
+  {
+    "name": "Get Translate History Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/translate-history"
+  },
+  {
+    "name": "Get Trusted Tool Folders Setting",
+    "detail": "settings",
+    "value": "GET /api/settings/trusted-tool-folders"
+  },
+  {
+    "name": "Get Upload Limit",
+    "detail": "settings",
+    "value": "GET /api/settings/upload-limit"
+  },
+  {
+    "name": "Get Video Generation Preset Settings",
+    "detail": "settings",
+    "value": "GET /api/settings/generation-presets/video"
+  },
+  {
+    "name": "Get Vram Budget",
+    "detail": "settings",
+    "value": "GET /api/settings/vram-budget"
+  },
+  {
+    "name": "Import Translate History Settings",
+    "detail": "settings",
+    "value": "POST /api/settings/translate-history/import"
+  },
+  {
+    "name": "List Systemone Connections",
+    "detail": "settings",
+    "value": "GET /api/settings/systemone/connections"
+  },
+  {
+    "name": "Migrate Chat Preferences",
+    "detail": "settings",
+    "value": "POST /api/settings/chat-preferences/migrate"
+  },
+  {
+    "name": "Migrate Hugging Face Token",
+    "detail": "settings",
+    "value": "PUT /api/settings/hugging-face-token/migrate"
+  },
+  {
+    "name": "Post Igpu Carveout Notice Dismiss",
+    "detail": "settings",
+    "value": "POST /api/settings/igpu-carveout-notice/dismiss"
+  },
+  {
+    "name": "Post Xet Notice Reserve",
+    "detail": "settings",
+    "value": "POST /api/settings/xet-notice/reserve"
+  },
+  {
+    "name": "Purge Caches Endpoint",
+    "detail": "settings",
+    "value": "POST /api/settings/caches/purge"
+  },
+  {
+    "name": "Put Learned Memory",
+    "detail": "settings",
+    "value": "PUT /api/settings/learned-memory"
+  },
+  {
+    "name": "Reset Embedding Model",
+    "detail": "settings",
+    "value": "DELETE /api/settings/embedding-model"
+  },
+  {
+    "name": "Resolve Embedding Model",
+    "detail": "settings",
+    "value": "GET /api/settings/embedding-model/resolve"
+  },
+  {
+    "name": "Resolve Systemone Download",
+    "detail": "settings",
+    "value": "GET /api/settings/systemone/resolve"
+  },
+  {
+    "name": "Restart Lan Access Route",
+    "detail": "settings",
+    "value": "POST /api/settings/lan-access/restart"
+  },
+  {
+    "name": "Restart Remote Access Route",
+    "detail": "settings",
+    "value": "POST /api/settings/remote-access/restart"
+  },
+  {
+    "name": "Rotate Preview Links",
+    "detail": "settings",
+    "value": "POST /api/settings/preview-links/rotate"
+  },
+  {
+    "name": "Start Lan Access Route",
+    "detail": "settings",
+    "value": "POST /api/settings/lan-access/start"
+  },
+  {
+    "name": "Start Remote Access Route",
+    "detail": "settings",
+    "value": "POST /api/settings/remote-access/start"
+  },
+  {
+    "name": "Start Sandbox Prepare",
+    "detail": "settings",
+    "value": "POST /api/settings/sandbox/prepare"
+  },
+  {
+    "name": "Start Sandbox Setup",
+    "detail": "settings",
+    "value": "POST /api/settings/sandbox/setup"
+  },
+  {
+    "name": "Stop Lan Access Route",
+    "detail": "settings",
+    "value": "POST /api/settings/lan-access/stop"
+  },
+  {
+    "name": "Stop Remote Access Route",
+    "detail": "settings",
+    "value": "POST /api/settings/remote-access/stop"
+  },
+  {
+    "name": "Unload Embedding Model",
+    "detail": "settings",
+    "value": "POST /api/settings/embedding-model/unload"
+  },
+  {
+    "name": "Unload Systemone Model",
+    "detail": "settings",
+    "value": "POST /api/settings/systemone/unload"
+  },
+  {
+    "name": "Update Chat Background Image",
+    "detail": "settings",
+    "value": "PUT /api/settings/chat-background/image"
+  },
+  {
+    "name": "Update Chat Background Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/chat-background"
+  },
+  {
+    "name": "Update Chat Image Swap Setting",
+    "detail": "settings",
+    "value": "PUT /api/settings/chat-image-swap"
+  },
+  {
+    "name": "Update Chat Memory",
+    "detail": "settings",
+    "value": "PUT /api/settings/chat-memory"
+  },
+  {
+    "name": "Update Chat Preferences",
+    "detail": "settings",
+    "value": "PUT /api/settings/chat-preferences"
+  },
+  {
+    "name": "Update Client Preferences Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/client-preferences"
+  },
+  {
+    "name": "Update Cors Origins",
+    "detail": "settings",
+    "value": "PATCH /api/settings/cors-origins"
+  },
+  {
+    "name": "Update Current Date Prompt",
+    "detail": "settings",
+    "value": "PUT /api/settings/current-date-prompt"
+  },
+  {
+    "name": "Update Developer Mode",
+    "detail": "settings",
+    "value": "PUT /api/settings/developer-mode"
+  },
+  {
+    "name": "Update Download Speed Limit",
+    "detail": "settings",
+    "value": "PUT /api/settings/download-speed-limit"
+  },
+  {
+    "name": "Update Download Transport",
+    "detail": "settings",
+    "value": "PUT /api/settings/download-transport"
+  },
+  {
+    "name": "Update Embedding Device",
+    "detail": "settings",
+    "value": "PUT /api/settings/embedding-model/device"
+  },
+  {
+    "name": "Update Embedding Model",
+    "detail": "settings",
+    "value": "PUT /api/settings/embedding-model"
+  },
+  {
+    "name": "Update First Token Timeout",
+    "detail": "settings",
+    "value": "PUT /api/settings/first-token-timeout"
+  },
+  {
+    "name": "Update Helper Precache",
+    "detail": "settings",
+    "value": "PUT /api/settings/helper-precache"
+  },
+  {
+    "name": "Update Hub",
+    "detail": "settings",
+    "value": "PUT /api/settings/hub"
+  },
+  {
+    "name": "Update Hub Source",
+    "detail": "settings",
+    "value": "PUT /api/settings/hub/source"
+  },
+  {
+    "name": "Update Hugging Face Cache",
+    "detail": "settings",
+    "value": "PUT /api/settings/hugging-face-cache"
+  },
+  {
+    "name": "Update Hugging Face Token",
+    "detail": "settings",
+    "value": "PUT /api/settings/hugging-face-token"
+  },
+  {
+    "name": "Update Image Generation Preset Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/generation-presets/image"
+  },
+  {
+    "name": "Update Keyless Api Access",
+    "detail": "settings",
+    "value": "PUT /api/settings/keyless-api-access"
+  },
+  {
+    "name": "Update Lan Access Addresses",
+    "detail": "settings",
+    "value": "PUT /api/settings/lan-access/addresses"
+  },
+  {
+    "name": "Update Lan Access Auto Start",
+    "detail": "settings",
+    "value": "PUT /api/settings/lan-access/auto-start"
+  },
+  {
+    "name": "Update Lan Access Port",
+    "detail": "settings",
+    "value": "PUT /api/settings/lan-access/port"
+  },
+  {
+    "name": "Update Last Local Model",
+    "detail": "settings",
+    "value": "PUT /api/settings/last-local-model"
+  },
+  {
+    "name": "Update Llama Cpp Path",
+    "detail": "settings",
+    "value": "PUT /api/settings/llama-cpp-path"
+  },
+  {
+    "name": "Update Managed Provider Urls",
+    "detail": "settings",
+    "value": "PUT /api/settings/managed-provider-urls"
+  },
+  {
+    "name": "Update Mcp Access",
+    "detail": "settings",
+    "value": "PUT /api/settings/mcp-access"
+  },
+  {
+    "name": "Update Ml Warmup",
+    "detail": "settings",
+    "value": "PUT /api/settings/ml-warmup"
+  },
+  {
+    "name": "Update Model Aliases Setting",
+    "detail": "settings",
+    "value": "PUT /api/settings/model-aliases"
+  },
+  {
+    "name": "Update Model Memory",
+    "detail": "settings",
+    "value": "PUT /api/settings/model-memory"
+  },
+  {
+    "name": "Update Model Sampling Defaults Route",
+    "detail": "settings",
+    "value": "PUT /api/settings/model-sampling-defaults"
+  },
+  {
+    "name": "Update Multi Model",
+    "detail": "settings",
+    "value": "PUT /api/settings/multi-model"
+  },
+  {
+    "name": "Update Onboarding Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/onboarding"
+  },
+  {
+    "name": "Update Openai Auto Switch",
+    "detail": "settings",
+    "value": "PUT /api/settings/openai-auto-switch"
+  },
+  {
+    "name": "Update Openai Auto Switch Override",
+    "detail": "settings",
+    "value": "PUT /api/settings/openai-auto-switch/overrides"
+  },
+  {
+    "name": "Update Personalization Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/personalization"
+  },
+  {
+    "name": "Update Pinned Models",
+    "detail": "settings",
+    "value": "PUT /api/settings/pinned-models"
+  },
+  {
+    "name": "Update Preview Sharing",
+    "detail": "settings",
+    "value": "PUT /api/settings/preview-sharing"
+  },
+  {
+    "name": "Update Projects Home",
+    "detail": "settings",
+    "value": "PUT /api/settings/projects-home"
+  },
+  {
+    "name": "Update Remote Access Allow",
+    "detail": "settings",
+    "value": "PUT /api/settings/remote-access/allow"
+  },
+  {
+    "name": "Update Remote Access Auto Start",
+    "detail": "settings",
+    "value": "PUT /api/settings/remote-access/auto-start"
+  },
+  {
+    "name": "Update Sandbox Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/sandbox"
+  },
+  {
+    "name": "Update Stt Device Setting",
+    "detail": "settings",
+    "value": "PUT /api/settings/stt-device"
+  },
+  {
+    "name": "Update Systemone Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/systemone"
+  },
+  {
+    "name": "Update Tool Result Limit",
+    "detail": "settings",
+    "value": "PUT /api/settings/tool-result-limit"
+  },
+  {
+    "name": "Update Training Preset Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/generation-presets/training"
+  },
+  {
+    "name": "Update Trusted Tool Folders Setting",
+    "detail": "settings",
+    "value": "PUT /api/settings/trusted-tool-folders"
+  },
+  {
+    "name": "Update Upload Limit",
+    "detail": "settings",
+    "value": "PUT /api/settings/upload-limit"
+  },
+  {
+    "name": "Update Video Generation Preset Settings",
+    "detail": "settings",
+    "value": "PUT /api/settings/generation-presets/video"
+  },
+  {
+    "name": "Update Vram Budget",
+    "detail": "settings",
+    "value": "PUT /api/settings/vram-budget"
+  },
+  {
+    "name": "Upsert Custom Image Generation Preset",
+    "detail": "settings",
+    "value": "PUT /api/settings/generation-presets/image/custom"
+  },
+  {
+    "name": "Upsert Custom Training Preset",
+    "detail": "settings",
+    "value": "PUT /api/settings/generation-presets/training/custom"
+  },
+  {
+    "name": "Upsert Custom Video Generation Preset",
+    "detail": "settings",
+    "value": "PUT /api/settings/generation-presets/video/custom"
+  },
+  {
+    "name": "Validate Systemone Settings",
+    "detail": "settings",
+    "value": "POST /api/settings/systemone/validate"
+  },
+  {
+    "name": "Create Skill Route",
+    "detail": "skills",
+    "value": "POST /api/skills"
+  },
+  {
+    "name": "Delete Skill Route",
+    "detail": "skills",
+    "value": "DELETE /api/skills/{name}"
+  },
+  {
+    "name": "Export Skill Route",
+    "detail": "skills",
+    "value": "GET /api/skills/{name}/export"
+  },
+  {
+    "name": "Get Skill",
+    "detail": "skills",
+    "value": "GET /api/skills/{name}"
+  },
+  {
+    "name": "Get Skills",
+    "detail": "skills",
+    "value": "GET /api/skills"
+  },
+  {
+    "name": "Import Skill Route",
+    "detail": "skills",
+    "value": "POST /api/skills/import"
+  },
+  {
+    "name": "Update All Skills Enabled",
+    "detail": "skills",
+    "value": "PUT /api/skills"
+  },
+  {
+    "name": "Update Skill Enabled",
+    "detail": "skills",
+    "value": "PUT /api/skills/{name}/enabled"
+  },
+  {
+    "name": "Update Skill Route",
+    "detail": "skills",
+    "value": "PUT /api/skills/{name}"
+  },
+  {
+    "name": "Desktop Shutdown Server",
+    "detail": "studio",
+    "value": "POST /api/desktop/shutdown"
+  },
+  {
+    "name": "Get Disk Space",
+    "detail": "studio",
+    "value": "GET /api/system/disk"
+  },
+  {
+    "name": "Get Gpu Visibility",
+    "detail": "studio",
+    "value": "GET /api/system/gpu-visibility"
+  },
+  {
+    "name": "Get Hardware Info",
+    "detail": "studio",
+    "value": "GET /api/system/hardware"
+  },
+  {
+    "name": "Get System Info",
+    "detail": "studio",
+    "value": "GET /api/system"
+  },
+  {
+    "name": "Health Check",
+    "detail": "studio",
+    "value": "GET /api/health"
+  },
+  {
+    "name": "Liveness Check",
+    "detail": "studio",
+    "value": "GET /api/liveness"
+  },
+  {
+    "name": "Shutdown Server",
+    "detail": "studio",
+    "value": "POST /api/shutdown"
+  },
+  {
+    "name": "Studio Download Transport Capabilities",
+    "detail": "studio",
+    "value": "GET /api/studio/download-transport-capabilities"
+  },
+  {
+    "name": "Studio Install Source",
+    "detail": "studio",
+    "value": "GET /api/studio/install-source"
+  },
+  {
+    "name": "Studio Release Notes",
+    "detail": "studio",
+    "value": "GET /api/studio/release-notes"
+  },
+  {
+    "name": "Studio Update Status",
+    "detail": "studio",
+    "value": "GET /api/studio/update-status"
+  },
+  {
+    "name": "Get Live Counters",
+    "detail": "system",
+    "value": "GET /api/system/live"
+  },
+  {
+    "name": "System One",
+    "detail": "systemone",
+    "value": "POST /v1/systemone"
+  },
+  {
+    "name": "Acknowledge Training Start Request",
+    "detail": "training",
+    "value": "POST /api/train/start-requests/{start_request_id}/acknowledge"
+  },
+  {
+    "name": "Cancel Training Start Request",
+    "detail": "training",
+    "value": "POST /api/train/start-requests/{start_request_id}/cancel"
+  },
+  {
+    "name": "Delete Diffusion Dataset Image",
+    "detail": "training",
+    "value": "DELETE /api/train/diffusion/dataset/{name}/image/{filename}"
+  },
+  {
+    "name": "Diffusion Training Info",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/info"
+  },
+  {
+    "name": "Diffusion Training Status",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/status"
+  },
+  {
+    "name": "Get Diffusion Dataset Image",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/dataset/{name}/image/{filename}"
+  },
+  {
+    "name": "Get Diffusion Training Run",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/runs/{job_id}"
+  },
+  {
+    "name": "Get Diffusion Training Sample",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/runs/{job_id}/sample"
+  },
+  {
+    "name": "Get Drafter Capability",
+    "detail": "training",
+    "value": "GET /api/train/drafter-capability"
+  },
+  {
+    "name": "Get Hardware Utilization",
+    "detail": "training",
+    "value": "GET /api/train/hardware"
+  },
+  {
+    "name": "Get Offload State",
+    "detail": "training",
+    "value": "GET /api/train/offload"
+  },
+  {
+    "name": "Get Parallel Capabilities",
+    "detail": "training",
+    "value": "GET /api/train/parallel/capabilities"
+  },
+  {
+    "name": "Get Training Metrics",
+    "detail": "training",
+    "value": "GET /api/train/metrics"
+  },
+  {
+    "name": "Get Training Start Request",
+    "detail": "training",
+    "value": "GET /api/train/start-requests/{start_request_id}"
+  },
+  {
+    "name": "Get Training Status",
+    "detail": "training",
+    "value": "GET /api/train/status"
+  },
+  {
+    "name": "Get Visible Hardware Utilization",
+    "detail": "training",
+    "value": "GET /api/train/hardware/visible"
+  },
+  {
+    "name": "Import Diffusion Dataset Example",
+    "detail": "training",
+    "value": "POST /api/train/diffusion/dataset/import-example"
+  },
+  {
+    "name": "List Diffusion Dataset Examples",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/dataset-examples"
+  },
+  {
+    "name": "List Diffusion Dataset Images",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/dataset/{name}/images"
+  },
+  {
+    "name": "List Diffusion Training Runs",
+    "detail": "training",
+    "value": "GET /api/train/diffusion/runs"
+  },
+  {
+    "name": "Plan Parallel Training",
+    "detail": "training",
+    "value": "POST /api/train/parallel/plan"
+  },
+  {
+    "name": "Reset Training",
+    "detail": "training",
+    "value": "POST /api/train/reset"
+  },
+  {
+    "name": "Set Diffusion Dataset Caption",
+    "detail": "training",
+    "value": "PUT /api/train/diffusion/dataset/{name}/caption/{filename}"
+  },
+  {
+    "name": "Start Diffusion Training",
+    "detail": "training",
+    "value": "POST /api/train/diffusion/start"
+  },
+  {
+    "name": "Start Training",
+    "detail": "training",
+    "value": "POST /api/train/start"
+  },
+  {
+    "name": "Stop Diffusion Training",
+    "detail": "training",
+    "value": "POST /api/train/diffusion/stop"
+  },
+  {
+    "name": "Stop Training",
+    "detail": "training",
+    "value": "POST /api/train/stop"
+  },
+  {
+    "name": "Stream Training Progress",
+    "detail": "training",
+    "value": "POST /api/train/progress"
+  },
+  {
+    "name": "Token Preview",
+    "detail": "training",
+    "value": "POST /api/train/token-preview"
+  },
+  {
+    "name": "Upload Diffusion Dataset",
+    "detail": "training",
+    "value": "POST /api/train/diffusion/dataset"
+  },
+  {
+    "name": "Delete Training Run",
+    "detail": "training-history",
+    "value": "DELETE /api/train/runs/{run_id}"
+  },
+  {
+    "name": "Get Training Run Detail",
+    "detail": "training-history",
+    "value": "GET /api/train/runs/{run_id}"
+  },
+  {
+    "name": "List Training Runs",
+    "detail": "training-history",
+    "value": "GET /api/train/runs"
+  },
+  {
+    "name": "Update Training Run",
+    "detail": "training-history",
+    "value": "PATCH /api/train/runs/{run_id}"
+  },
+  {
+    "name": "Whisper Update Status",
+    "detail": "whisper",
+    "value": "GET /api/whisper/update-status"
+  },
+  {
+    "name": "Get Transcript",
+    "detail": "youtube",
+    "value": "POST /api/youtube/transcript"
+  }
+]

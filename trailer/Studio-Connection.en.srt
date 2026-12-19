@@ -1,0 +1,36 @@
+1
+00:00:00,080 --> 00:00:01,915
+Studio can run anywhere.
+
+2
+00:00:01,960 --> 00:00:04,753
+Name your server. Choose how to sign in.
+
+3
+00:00:05,010 --> 00:00:07,559
+Pick a loaded model, and ask a question.
+
+4
+00:00:08,960 --> 00:00:09,893
+Mars.
+
+5
+00:00:10,220 --> 00:00:12,443
+Check your training runs and checkpoints.
+
+6
+00:00:13,040 --> 00:00:16,005
+F3 opens the server's API.
+
+7
+00:00:16,050 --> 00:00:19,773
+Find the model list. Review
+the request. Send it.
+
+8
+00:00:19,870 --> 00:00:21,523
+Here's the live response.
+
+9
+00:00:22,050 --> 00:00:24,334
+And your chat is right where you left it.

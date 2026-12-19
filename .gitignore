@@ -1,0 +1,13 @@
+node_modules/
+dist/
+
+trailer/edit/build/
+trailer/edit/.venv/
+__pycache__/
+.ruff_cache/
+
+# Finished cuts live on GitHub Releases. Keep the original Muse take in edit/assets.
+/trailer/*.mp4
+.env
+.env.*
+!.env.example
