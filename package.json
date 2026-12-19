@@ -27,6 +27,6 @@
     "@opentui/core": "0.5.17",
     "@openuidev/lang-core": "^1.3.1"
   },
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Animated Unsloth command workbench for the terminal"
 }

@@ -39,6 +39,8 @@ Use `sloth endpoint list` to find saved names. Open any Studio screen directly w
 
 Sloth stores its settings, favorite model IDs and named server profiles in the sloth-terminal directory inside `$XDG_CONFIG_HOME` or `~/.config`. Profiles contain an address and access choice. A training bookmark stores the job ID, step, tab and timestamp. Session keys and local conversation drafts stay in memory.
 
+On systems that require a real file for native libraries, the interactive command caches its bundled OpenTUI library and checks its contents before loading. Windows keeps this copy under `%LOCALAPPDATA%\sloth-terminal\native`. After closing Sloth, you can delete that directory to recreate the library on the next launch.
+
 ## Local workspace
 
 ```sh

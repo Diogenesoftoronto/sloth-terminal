@@ -192,6 +192,8 @@ In the animated scene, press **F** to wake the fireflies, **Space** to pause or 
 
 Keymap, motion, favorite model IDs and server profiles live under `$XDG_CONFIG_HOME/sloth-terminal` or `~/.config/sloth-terminal`. Profiles store a name, address, access method and last selected saved address. They omit bearer keys. Each watched server has a small bookmark in the `watches` subdirectory containing job ID, step, tab and timestamp. Removing a saved endpoint removes its bookmark. Chat drafts, settings and turns live in process memory, separated by model and server. The selected server receives prompts, conversation context and API requests and can have its own retention policy.
 
+If the operating system cannot open the bundled OpenTUI library directly, Sloth writes a verified copy to a per-user cache. Windows uses `%LOCALAPPDATA%\sloth-terminal\native`. macOS and Linux use `sloth-terminal/native` under the user cache directory. Sloth checks the bytes against the executable on each fallback load. You can remove this cache after closing all Sloth windows.
+
 Keep secrets out of CLI arguments, which can appear in reviews, clipboard contents, shell history and process lists. Named credential fields are masked where recognized. Inspect raw JSON and downloaded responses as potentially private. Text responses are limited to 16 MiB and binary responses to 128 MiB. The response preview can be shortened or redacted. Saving writes the original bytes to a new private file.
 
 ## Development

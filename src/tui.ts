@@ -5,6 +5,7 @@ import { flows, type Recipe } from "./model";
 import { frameMs } from "./art";
 import { studio } from "./atlas";
 import { createCliRenderer } from "@opentui/core";
+import { prepareRenderer } from "./render-library";
 import { join } from "node:path";
 import { configDir } from "./remote";
 import {
@@ -43,6 +44,7 @@ export async function launch(
   if (mode) prefs.mode = mode;
   let timer: ReturnType<typeof setInterval> | undefined;
   let atlas: AbortController | undefined;
+  await prepareRenderer();
   const r = await createCliRenderer({
     backgroundColor: ink,
     useMouse: false,
