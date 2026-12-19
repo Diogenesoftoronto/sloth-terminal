@@ -1,5 +1,6 @@
 {
   "name": "sloth-terminal",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "sloth": "./src/cli.ts"

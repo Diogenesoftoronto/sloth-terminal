@@ -31,6 +31,7 @@ try {
     copyFileSync(join("dist", tool), join(folder, "bin", tool));
   }
   copyFileSync("packaging/README.md", join(folder, "README.md"));
+  copyFileSync("LICENSE", join(folder, "LICENSE"));
   copyFileSync("packaging/Bun-LICENSE.md", join(notices, "Bun-LICENSE.md"));
   copyFileSync("native/LICENSE.libvterm", join(notices, "libvterm-LICENSE"));
   const dependencies = new Set([

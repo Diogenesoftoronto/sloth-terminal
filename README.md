@@ -131,3 +131,7 @@ Run `bun run bundle:linux` after building the launcher and native tools to packa
 Textbook discovers nine offline OpenTUI stories. OpenUI Lang parses [the 19 workflows](src/workflows.openui) into the same forms the CLI uses. A positional field is required unless suffixed with `?`. Flags take values by default, `!` marks a switch, and `*` marks a required option. Bombshell's `@bomb.sh/args` parses the wrapper's options separately from backend arguments.
 
 The optional integration checks compare flags to the installed CLI, resolve a dry run, render forms from a supplied Studio schema and exercise the compiled command through a pseudo-terminal. See the [recording and test notes](trailer/README.md) for the CPU training and export checks.
+
+## License
+
+Sloth Terminal is available under the [MIT License](LICENSE). Third-party components retain their own licenses.
